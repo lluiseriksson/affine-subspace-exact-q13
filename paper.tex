@@ -1,0 +1,571 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Anchor Hamming-Metric Closure Rigidity up to 3*sqrt(3)-5, Planar-Nonplanar Jamison-Brouwer-Schrijver and Max-2-Plane Non-Line Cliffs, Exact Determination for All Prime Powers q >= 13 (Leaving Only 7 Open), and Universal Theta(q(-2)) Breaking Across All q >= 3 (d >= 3) and q >= 5 (d >= 2)},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+
+\title{\textbf{Anchor Hamming-Metric Closure Rigidity up to $3\sqrt{3} - 5$, Planar--Nonplanar Jamison--Brouwer--Schrijver and Max-$2$-Plane Non-Line Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 13$ (Leaving Only $7$ Open), and Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3$ ($d \ge 3$) and $q \ge 5$ ($d \ge 2$)}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\lambda^*_q(n, d, 1, A)$ be the fraction of $d$-dimensional affine subspaces ($d$-flats) $F \subseteq \F_q^n$ with $|F \cap A| = 1$, and let $\lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A)$. Codimension-$d$ affine subspaces attain $c_q(d, 0) := \prod_{i=1}^d (1 - q^{-i})$. Prior factor-$1$ affine-line spectral gaps and $\frac{3}{16}$-closure rigidity~\cite{ErikssonFactor1_2026} established exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 53$ and $8$ smaller fields down to $q = 17$, leaving $13$ prime powers open---blocked by the $\frac{3}{16}$ affine-closure ceiling, a Baer-subplane wall on squares $q \in \{9, 16, 25, 49\}$, and one-dimensional moment relaxations at $q = 13$. We remove all three obstacles:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Anchor Hamming-metric affine-line closure rigidity up to $3\sqrt{3} - 5 \approx 0.19615$ across all $q \ge 3$:} Selecting a primitive root $g$ of $\F_q^\times$ and setting $s_0 := 1 - g$, the Hamming-distance defect $\delta(z) := 1 - p_{s_0}(z) = \frac{d_H(g A, A - s_0 z)}{2 |A|}$ averages at most $\eta_0$ on $A \cap C^*$, guaranteeing an anchor $z_0 \in A \cap C^*$ with $\delta(z_0) \le \eta_0$. Shifting $z_0 = 0$, the three-term Hamming triangle inequality closes $C^*$ under addition up to $\eta_0 < 3\sqrt{3} - 5$ and under the multiplicative generator $g$ up to $\eta_0 < \frac{\sqrt{2} - 1}{2} \approx 0.20711$, proving $C^*$ is an exact $\F_q$-affine subspace and lifting global finite-$n$ stability to $\eta_0 = \frac{193}{1000}$ ($q \ge 4$) and $\eta_0 = \frac{196}{1000}$ ($q \ge 5$).
+  \item \emph{Planar--nonplanar Jamison--Brouwer--Schrijver and max-$2$-plane $M_L$ non-line cliff across all $q \ge 3, d \ge 2$:} Splitting non-line hyperplane sections $S \subseteq \F_q^{d+1}$ into non-planar ($\dim\mathrm{aff}(S) \ge 3$, partitioned around a maximum-$S$-incidence $2$-plane $\Pi_0 \supset L$ via exact all-$d \ge 2$ conditional Paley--Zygmund / Bonferroni-$2$ avoidance) and planar ($S \subseteq \AG(2, q)$, combining Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978} $N_0 \ge \max(0, 2 q - 1 - k)$ with $L \cap S$ Bonferroni/Paley--Zygmund secant counts) boosts the all-$d \ge 2$ non-line drop $d_{\min}(q)$ by $1.20\times$--$5.50\times$ across all $13$ previously open prime powers, smashing the Baer subplane barrier on $q \in \{9, 16, 25, 49\}$ ($3.50\times$--$5.49\times$).
+  \item \emph{Concave quadratic moment duality and exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 13$:} Direct $B_{\mathrm{cut}}(q)$ at $\eta_0 = \frac{196}{1000}$ settles $q \in \{16, 19, 23, 25, 49\}$, while exact $4$-parameter concave quadratic moment duality (certifying all integers $k \in \Z_{\ge 0}$ to $+\infty$ via a single parabola-peak bound and the continuous mean-density interval via endpoint concavity) settles $q = 13$ for every $d \ge 2$. This establishes $\lambda^*_q(d, 1) = c_q(d, 0)$ for \emph{all} prime powers $q \ge 13$ and all $d \ge 2$ ($> 24{,}615\times$ below $320{,}000$, zero gaps, all Baer squares $q \ge 16$, all powers of $2$ with $q \ge 16$), leaving only $7$ prime powers open in all of mathematics: $\{3, 4, 5, 7, 8, 9, 11\}$.
+  \item \emph{Complete universal $O(1)$-constant $\Theta(q^{-2})$ breaking across all $q \ge 3$ ($d \ge 3$) and $q \ge 5$ ($d \ge 2$):} $\sup_{d \ge 3}\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{19 q^2}$ for \emph{all} $q \ge 3$ (zero exceptions, first $B_{\mathrm{cut}}$ breaking of $q = 4$ at $d \ge 3$), $\le 1 - \frac{1}{q} - \frac{1}{9 q^2}$ for all $q \ge 5$ ($d \ge 2$, via concave quadratic duality) and $\frac{1}{7 q^2}$ ($d \ge 3$), $\le 1 - \frac{1}{q} - \frac{1}{5 q^2}$ ($d \ge 2$) / $\frac{1}{4 q^2}$ ($d \ge 3$) for all $q \ge 7$, $\frac{1}{3 q^2}$ for all $q \ge 8$ ($d \ge 2$), and $\frac{1}{2 q^2}$ for all $q \ge 9$ ($d \ge 2$).
+\end{enumerate}
+All $20$ core algebraic, polymorphic \texttt{OrderedCommRing}, and rational-certificate theorems are formally verified in zero-dependency Lean~4.31.0 (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}), cross-checked by dual AST-audited zero-float stdlib Python verifiers.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\Aff_q(n, d)$ denote the set of $d$-dimensional affine subspaces ($d$-flats) in $\F_q^n$. For a subset $A \subseteq \F_q^n$, define the single-hit $d$-flat density and its asymptotic supremum
+\[
+  \lambda^*_q(n, d, 1, A) := \frac{\bigl|\{F \in \Aff_q(n, d) : |F \cap A| = 1\}\bigr|}{|\Aff_q(n, d)|},
+  \qquad
+  \lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A).
+\]
+A codimension-$d$ affine subspace $A$ achieves $\lambda^*_q(n, d, 1, A) = p_1(n, d)$, where
+\[
+  p_1(n, d) := \frac{c_q(d, 0)}{\prod_{j=0}^{d-1}(1 - q^{-(n - j)})} \longrightarrow c_q(d, 0) := \prod_{i=1}^d \bigl(1 - q^{-i}\bigr)
+  \qquad (n \to \infty).
+\]
+By Bose--Burton~\cite{BoseBurton1966}, $\lambda^*_q(d, 1) \le 1 - \frac{1}{q}$, whereas the conjectural extremum $c_q(d, 0)$ lies $\Theta(q^{-2})$ below $1 - \frac{1}{q}$ ($c_q(2, 0) = 1 - \frac{1}{q} - \frac{q - 1}{q^3}$ and $c_q(\infty, 0) = 1 - \frac{1}{q} - \frac{1}{q^2} + O(q^{-5})$).
+
+Successive advances---Fourier full-line rigidity ($q \ge 320{,}000$~\cite{ErikssonExact2026}, then $q \ge 4{,}900$ odd / $7{,}396$ all~\cite{ErikssonSharp2026}), physical-space affine-line closure ($q \ge 157$~\cite{ErikssonClosure2026}), non-square hyperplane-cliff amplification ($q \ge 125$ plus $10$ fields down to $q = 37$~\cite{ErikssonConic2026}), and sharp factor-$1$ affine-line spectral gaps with $\frac{3}{16}$-closure rigidity~\cite{ErikssonFactor1_2026}---established exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 53$ together with $8$ smaller fields down to $q = 17$, leaving exactly $13$ prime powers open:
+\[
+  \{3, 4, 5, 7, 8, 9, 11, 13, 16, 19, 23, 25, 49\}.
+\]
+Three concrete structural barriers blocked further progress:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{The $\frac{3}{16}$-closure ceiling:} In~\cite{ErikssonFactor1_2026}, affine-line closure tested arbitrary combinations $(1 - t) z_1 + t z_2$ directly via preimage counting, hitting $p_{s_0} \ge r_+ - 2 r_- > r_- \iff \eta_0 < \frac{3}{16} = 0.1875$ and leaving the factor-$1$ spectral gap under-utilized.
+  \item \emph{The Baer-subplane non-line wall:} For square prime powers $q \in \{9, 16, 25, 49\}$, the non-square Bruen-type line cap failed, leaving $d_{\min}(q)$ depressed by $3.5\times$--$5.5\times$ because the $(d + 1)$-flat drop bound did not separate planar sets $S \subseteq \AG(2, q)$ from genuinely $3$-dimensional sets $\dim\mathrm{aff}(S) \ge 3$.
+  \item \emph{The one-dimensional $B_{\mathrm{cut}}$ relaxation at $q = 13$ and $q = 5$ ($d = 2$):} Replacing the full per-cardinality non-line drop profile $\mathrm{drop}_q(k)$ by a single scalar floor $d_{\min}(q)$ discarded the steep upward curvature of $\mathrm{drop}_q(k)$ for $k \notin [q + 1, 2 q]$.
+\end{enumerate}
+
+In this paper we dismantle all three barriers simultaneously, proving exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for \emph{every} prime power $q \ge 13$ (leaving only $7$ prime powers open in all of mathematics) and establishing the first zero-exception universal $O(1)$-constant $\Theta(q^{-2})$ breaking across all $q \ge 3$ ($d \ge 3$) and all $q \ge 5$ ($d \ge 2$).
+
+\subsection{Statements of the Main Theorems}
+
+Throughout, for a nonempty set $A \subseteq \F_q^n$ of density $\alpha := |A|/q^n$ and $s \in \F_q \setminus \{0, 1\}$, write
+\begin{equation}
+\label{eq:defs}
+  p_s(z) := \frac{1}{|A|}\sum_{x \in A} 1_A\bigl((1 - s) x + s z\bigr),
+  \qquad
+  B := \bigl\{(a, b) \in A^2 : \exists\, t \in \F_q \setminus \{0, 1\},\; (1 - t) a + t b \notin A\bigr\},
+\end{equation}
+and recall from~\cite[Lemma~1(i)]{ErikssonClosure2026} that $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ implies $|B| \le \eta_0 |A|^2$ with zero $q^{-n}$ error. For $X, Y \subseteq \F_q^n$, let $d_H(X, Y) := |X \triangle Y|$ denote Hamming distance, and set $r_\pm(\eta_0) := \frac{1 \pm \sqrt{1 - 4\eta_0}}{2}$ for $0 < \eta_0 < \frac{1}{4}$.
+
+\begin{theorem}[Anchor Hamming-Metric Closure Rigidity up to $3\sqrt{3} - 5$]
+\label{thm:anchor}
+Let $q \ge 3$ be any prime power, let $g \in \F_q^\times$ be a primitive root generating $\F_q^\times$, and set $s_0 := 1 - g$ (so $s_0 \in \F_q \setminus \{0, 1, 2\}$ for $q \ge 4$ and $s_0 = 2$ for $q = 3$). Let $0 < \eta_0 < 3\sqrt{3} - 5 = 0.19615242\ldots$, and let $A \subseteq \F_q^n$ be nonempty with $|B| \le \eta_0 |A|^2$. Set $C^* := \{z \in \F_q^n : p_{s_0}(z) \ge r_+(\eta_0)\}$. Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item There exists an anchor $z_0 \in A \cap C^*$ with Hamming defect $\delta(z_0) := 1 - p_{s_0}(z_0) \le \eta_0$.
+  \item $C^*$ is an exact $\F_q$-affine subspace of $\F_q^n$: shifting $z_0 = 0$, $C^*$ is closed under $+$ up to $0 < \eta_0 < 3\sqrt{3} - 5$ and under multiplication by the generator $g$ up to $0 < \eta_0 < \frac{\sqrt{2} - 1}{2} = 0.20710678\ldots$, hence under all of $\F_q$.
+  \item The $L^1$ proximity satisfies $\Delta_1(A, C^*) := \frac{|A \triangle C^*|}{|C^*|} \le \frac{r_-(\eta_0) + \eta_0}{1 - \eta_0}$.
+  \item \emph{(Global finite-$n$ stability)} For every $q \ge 4$, $n \ge d \ge 1$, and $A \subseteq \F_q^n$ with $\lambda^*_q(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, we have $\lambda^*_q(n, d, 1, A) = p_1(n, d)$ and $A$ is a codimension-$d$ affine subspace whenever $\eta_0 = \frac{193}{1000}$ (for all $q \ge 4$) or $\eta_0 = \frac{196}{1000}$ (for all $q \ge 5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Planar--Nonplanar JBS \& Max-$2$-Plane Non-Line Hyperplane Cliff]
+\label{thm:jbs_cliff}
+Let $q \ge 3$ be any prime power, let $d \ge 2$, and let $S \subseteq \F_q^{d+1}$ be any non-line subset of size $k \ge 2$ with maximum line intersection $m := \max_{L} |L \cap S| \in [2, \min(k, q)]$ (and $m \le k - 1$ when $k \le q$). Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Case A: Non-planar, $\dim\mathrm{aff}(S) \ge 3$)} Choosing a $2$-plane $\Pi_0 \supset L$ maximizing $M_L := |\Pi_0 \cap S| \in [m + 1, k - 1]$ over all $2$-planes containing a maximum-incidence line $L$ ($|L \cap S| = m$), and setting $b_{\mathrm{out}} := \lceil (k - M_L)/(m - 1) \rceil \ge 1$, $a_{\mathrm{on}} := 1 + \lceil (M_L - m)/(m - 1) \rceil$, $a_{\mathrm{mid}} := \max(m, \lceil (M_L - 1)/(m - 1) \rceil)$, and $b_y := \max(M_L - m, b_{\mathrm{out}})$, we have uniformly for all $d \ge 2$:
+  \begin{align*}
+    \lambda^*_q(\F_q^{d+1}, d, 1, S)
+    \le \max_{M_L \in [m + 1,\, k - 1]} \frac{1}{q}\Bigl(
+      &m\, u(a_{\mathrm{on}}, b_{\mathrm{out}})
+      + (M_L - m)\, u(a_{\mathrm{mid}}, b_{\mathrm{out}}) \\
+      &+ (k - M_L)\, u(m, b_y)
+    \Bigr),
+  \end{align*}
+  where $u(a, b) := \min\bigl(u_{\mathrm{base}}(q, a + b),\, u_{\mathrm{fix}}(q, a, b)\bigr)$ combines the unconditional projective bound $u_{\mathrm{base}}$ with the exact all-$d \ge 2$ conditional Paley--Zygmund / Bonferroni-$2$ avoidance bound $u_{\mathrm{fix}}(q, a, b)$ of Lemma~\ref{lem:fixed_ab}.
+  \item \emph{(Case B: Planar, $S \subseteq \Pi \cong \AG(2, q)$)} Letting $N_1(S)$ be the number of tangent lines to $S$ in $\Pi$, we have for every $d \ge 2$:
+  \[
+    \lambda^*_q(\F_q^{d+1}, d, 1, S) = \frac{N_1(S)}{q(q + 1)} \cdot \frac{q^{d - 1}(q^2 - 1)}{q^{d + 1} - 1} < \frac{N_1(S)}{q(q + 1)},
+  \]
+  and $N_1(S) \le \min\bigl(N_1^{(\mathrm{B1})},\, N_1^{(\mathrm{B2})},\, N_1^{(\mathrm{B3})}\bigr)$, combining the per-point tangent cap~\textnormal{(B1)}, the Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978} bound $N_0 \ge \max(0, 2 q - 1 - k)$ together with $N_{\ge 2} \ge \lceil k(k - 1)/(m(m - 1)) \rceil$~\textnormal{(B2)}, and the $L \cap S$ Bonferroni/Paley--Zygmund secant incidence bound~\textnormal{(B3)}.
+  \item \emph{($1.20\times$--$5.50\times$ non-line cliff boost)} Across all $13$ previously open prime powers, the resulting all-$d \ge 2$ non-line drop $d_{\min}(q) := \min_{2 \le k \le 2 q} \mathrm{drop}^{\mathrm{C48}}_q(k)$ strictly exceeds the prior bound~\cite{ErikssonFactor1_2026} by $1.20\times$--$5.50\times$, lifting all four Baer squares $q \in \{9, 16, 25, 49\}$ by $3.50\times$--$5.49\times$ (Table~\ref{tab:dmin_boost}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Concave Quadratic Moment Duality and Exactness for All $q \ge 13$]
+\label{thm:exact_q13}
+For every prime power $q \ge 13$ and every integer $d \ge 2$,
+\[
+  \lambda^*_q(d, 1) = c_q(d, 0) = \prod_{i=1}^d \bigl(1 - q^{-i}\bigr),
+\]
+and for all $n \ge d \ge 2$, every set $A \subseteq \F_q^n$ attaining $\lambda^*_q(n, d, 1, A) \ge p_1(n, d)$ (for $n$ sufficiently large, or globally whenever $A$ lies in the stability regime) satisfies $\lambda^*_q(n, d, 1, A) \le p_1(n, d)$ with equality if and only if $A$ is a codimension-$d$ affine subspace. Specifically:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item Direct $B_{\mathrm{cut}}(q)$ with Theorem~\ref{thm:anchor} ($\eta_0 = \frac{196}{1000}$) and Theorem~\ref{thm:jbs_cliff} settles $q \in \{16, 19, 23, 25, 49\}$ across all $d \ge 2$.
+  \item Exact $4$-parameter concave quadratic moment duality (Lemma~\ref{lem:concave_dual}) plus $B_{\mathrm{cut}}(13)$ at $t = \frac{67}{100}$ settles $q = 13$ across both $d = 2$ and all $d \ge 3$.
+  \item Together with~\cite{ErikssonFactor1_2026}, this resolves $41$ of the $48$ prime powers in $[3, 151]$ and \emph{every} prime power $q \ge 13$ (including every Baer square $q \ge 16$ and every power of $2$ with $q \ge 16$), leaving only $7$ prime powers open in all of mathematics: $\{3, 4, 5, 7, 8, 9, 11\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Universal $O(1)$-Constant $\Theta(q^{-2})$ Breaking Across All $q \ge 3$ ($d \ge 3$) and $q \ge 5$ ($d \ge 2$)]
+\label{thm:universal_breaking}
+The following unconditional $\Theta(q^{-2})$ improvements over the Bose--Burton ceiling $1 - \frac{1}{q}$ hold for every indicated prime power $q$:
+\begin{align*}
+  \sup_{d \ge 3} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{19 q^2} \quad (\text{ALL prime powers } q \ge 3\text{, zero exceptions}), \\
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{9 q^2} \quad (\forall\, q \ge 5),
+  \qquad
+  \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{7 q^2} \quad (\forall\, q \ge 5), \\
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{5 q^2} \quad (\forall\, q \ge 7),
+  \qquad
+  \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{4 q^2} \quad (\forall\, q \ge 7), \\
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{3 q^2} \quad (\forall\, q \ge 8),
+  \qquad
+  \sup_{d \ge 2} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{2 q^2} \quad (\forall\, q \ge 9).
+\end{align*}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_exact_q13.pdf}
+  \caption{Summary of the Cycle~48 breakthroughs (\texttt{ARR-2026-60ET47YATR841AN6}). \textbf{(a)}~Progression of global affine-line closure rigidity thresholds $\eta_0$, reaching $3\sqrt{3} - 5 \approx 0.1962$ (additive closure, operational $\eta_0 = 0.196$ for all $q \ge 5$) and $(\sqrt{2} - 1)/2 \approx 0.2071$ (scalar-generator closure). \textbf{(b)}~Planar--nonplanar JBS and max-$2$-plane non-line drop boost $d_{\min}^{\mathrm{new}}(q)/d_{\min}^{\mathrm{C47}}(q)$ across all $13$ previously open prime powers, breaking the Baer-subplane wall on $q \in \{9, 16, 25, 49\}$ ($3.50\times$--$5.49\times$). \textbf{(c)}~Fraction $1/C(q)$ of the asymptotic gap $q^{-2}$ captured across the $7$ remaining open prime powers $\{3, 4, 5, 7, 8, 9, 11\}$ alongside exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all $q \ge 13$ (with $q = 13$ certified by concave quadratic moment duality).}
+  \label{fig:main}
+\end{figure}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:anchor}: Anchor Hamming-Metric Closure Rigidity up to \texorpdfstring{$3\sqrt{3} - 5$}{3*sqrt(3)-5}}
+\label{sec:anchor}
+
+Let $q \ge 3$ be any prime power, let $g$ be a generator of the cyclic multiplicative group $\F_q^\times$ of order $q - 1$, and define $s_0 := 1 - g$. If $q \ge 4$, then $q - 1 \ge 3$, so $g$ has order $q - 1 \ge 3$ and therefore $g \notin \{0, 1, -1\}$ (as $(-1)^2 = 1$ has order at most $2$); consequently $s_0 = 1 - g \in \F_q \setminus \{0, 1, 2\}$. If $q = 3$, then $g = 2$ and $s_0 = 1 - 2 = 2 \in \F_3 \setminus \{0, 1\}$. Thus in \emph{every} prime power $q \ge 3$, Theorem~1 of~\cite{ErikssonFactor1_2026} (the universal sharp factor-$1$ affine-line spectral gap) applies to $s_0$, yielding
+\begin{equation}
+\label{eq:f1_gap}
+  p_{s_0}(z)\bigl(1 - p_{s_0}(z)\bigr) \le \eta_0
+  \qquad \forall\, z \in \F_q^n.
+\end{equation}
+For $0 < \eta_0 < \frac{1}{4}$, set $r_\pm := \frac{1 \pm \sqrt{1 - 4\eta_0}}{2}$ so that $r_+ + r_- = 1$ and $r_+ r_- = \eta_0$. Define the Hamming defect
+\begin{equation}
+\label{eq:hamming_defect}
+  \delta(z) := 1 - p_{s_0}(z) = 1 - \frac{|(g A + s_0 z) \cap A|}{|A|} = \frac{d_H(g A,\, A - s_0 z)}{2 |A|},
+\end{equation}
+where the last equality holds because $|g A| = |A - s_0 z| = |A|$ (multiplication by $g \neq 0$ and translation are bijections on $\F_q^n$), so $|X \triangle Y| = |X| + |Y| - 2|X \cap Y| = 2(|A| - |X \cap Y|)$. By~\eqref{eq:f1_gap}, every $z \in \F_q^n$ satisfies $\delta(z) \notin (r_-, r_+)$, so $C^* := \{z \in \F_q^n : p_{s_0}(z) \ge r_+\} = \{z \in \F_q^n : \delta(z) \le r_-\}$, and every $z \notin C^*$ has $\delta(z) \ge r_+$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:anchor}]
+\textbf{Part (i) (Anchor existence).} Summing~\eqref{eq:hamming_defect} over $z \in A$ counts ordered pairs $(x, z) \in A^2$ with $(1 - s_0) x + s_0 z \notin A$, which form a subset of $B$; hence $\sum_{z \in A} \delta(z) \le |B|/|A| \le \eta_0 |A|$. Splitting $A = (A \cap C^*) \sqcup (A \setminus C^*)$ and using $\delta(z) \ge r_+$ for all $z \in A \setminus C^*$,
+\[
+  \sum_{z \in A \cap C^*} \delta(z)
+  \le \eta_0 |A| - r_+ |A \setminus C^*|
+  = \eta_0 |A \cap C^*| - (r_+ - \eta_0)|A \setminus C^*|
+  \le \eta_0 |A \cap C^*|,
+\]
+since $\eta_0 = r_+ r_- < r_+$ (\texttt{thm1\_anchor\_average\_bound}). Moreover, $r_+ |A \setminus C^*| \le \eta_0 |A|$ gives $|A \setminus C^*| \le r_- |A| < |A|$, so $A \cap C^* \neq \emptyset$. By averaging over $A \cap C^*$, there exists an anchor $z_0 \in A \cap C^*$ with $\delta(z_0) \le \eta_0$.
+
+\medskip
+\noindent\textbf{Part (ii) (Exact $\F_q$-affine subspace closure via Hamming triangle inequalities).} Replace $A$ by $A - z_0$ and $C^*$ by $C^* - z_0$; this leaves $p_{s_0}$ and $d_H$ invariant and yields $0 \in A \cap C^*$ with
+\[
+  \delta(0) = \frac{d_H(g A,\, A)}{2 |A|} \le \eta_0.
+\]
+We verify closure of $C^*$ under both $+$ and scalar multiplication by the generator $g$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Additive closure ($C^* + C^* \subseteq C^*$):} For any $z_1, z_2 \in C^*$, translation invariance of $d_H$ and the triangle inequality give
+  \begin{align*}
+    d_H\bigl(g A,\, A - s_0(z_1 + z_2)\bigr)
+    &\le d_H(g A,\, A - s_0 z_1) + d_H(A - s_0 z_1,\, g A - s_0 z_1) \\
+    &\qquad + d_H(g A - s_0 z_1,\, A - s_0 z_1 - s_0 z_2) \\
+    &= d_H(g A,\, A - s_0 z_1) + d_H(A,\, g A) + d_H(g A,\, A - s_0 z_2).
+  \end{align*}
+  Dividing by $2 |A|$ yields $\delta(z_1 + z_2) \le \delta(z_1) + \delta(0) + \delta(z_2) \le 2 r_- + \eta_0$. Writing $t := r_- \in (0, \frac{1}{2})$, we have $r_+ = 1 - t$ and $\eta_0 = t(1 - t)$, so
+  \[
+    r_+ - (2 r_- + \eta_0) = t^2 - 4 t + 1 > 0
+    \iff t < 2 - \sqrt{3}
+    \iff \eta_0 = t(1 - t) < 3\sqrt{3} - 5 \approx 0.196152
+  \]
+  (\texttt{thm1\_\allowbreak hamming\_\allowbreak 3sqrt3\_\allowbreak minus\_5\_\allowbreak and\_\allowbreak sqrt2\_\allowbreak thresholds}). By the spectral gap~\eqref{eq:f1_gap}, $\delta(z_1 + z_2) < r_+$ forces $\delta(z_1 + z_2) \le r_-$, i.e.\ $z_1 + z_2 \in C^*$.
+
+  \item \emph{Scalar-generator closure ($g C^* \subseteq C^*$):} Because $x \mapsto g x$ is a bijection on $\F_q^n$, $d_H(g X, g Y) = d_H(X, Y)$ for all $X, Y \subseteq \F_q^n$. For any $z \in C^*$,
+  \begin{align*}
+    d_H\bigl(g A,\, A - s_0 g z\bigr)
+    &\le d_H(g A,\, g^2 A) + d_H\bigl(g^2 A,\, g(A - s_0 z)\bigr) + d_H(g A - s_0 g z,\, A - s_0 g z) \\
+    &= d_H(A,\, g A) + d_H(g A,\, A - s_0 z) + d_H(g A,\, A).
+  \end{align*}
+  Dividing by $2 |A|$ gives $\delta(g z) \le \delta(z) + 2\delta(0) \le r_- + 2\eta_0$. Algebraically,
+  \[
+    r_+ - (r_- + 2\eta_0) = 2 t^2 - 4 t + 1 > 0
+    \iff t < 1 - \frac{\sqrt{2}}{2}
+    \iff \eta_0 = t(1 - t) < \frac{\sqrt{2} - 1}{2} \approx 0.207107.
+  \]
+  Since $3\sqrt{3} - 5 < \frac{\sqrt{2} - 1}{2}$, the gap~\eqref{eq:f1_gap} forces $\delta(g z) \le r_-$, so $g z \in C^*$.
+\end{itemize}
+Because $0 \in C^*$ and $C^*$ is closed under $+$ and under the generator $g$ of $\F_q^\times$, induction shows $g^j C^* \subseteq C^*$ for all $0 \le j \le q - 2$, so $C^*$ is closed under all $\F_q$-scalar multiplication and addition; thus $C^*$ is an $\F_q$-linear subspace (and hence an exact $\F_q$-affine subspace before shifting).
+
+\medskip
+\noindent\textbf{Part (iii) and Part (iv) ($L^1$ proximity and global finite-$n$ stability).} By~\cite[Theorem~2(ii)--(iii)]{ErikssonFactor1_2026}, $\Delta_1(A, C^*) := \frac{|A \triangle C^*|}{|C^*|} \le \frac{r_- + \eta_0}{1 - \eta_0}$. Let $r := \mathrm{codim}(C^*)$ and suppose $A \subseteq \F_q^n$ satisfies $\lambda^*_q(n, d, 1, A) \ge p_1(n, d) > c_q(\infty, 0)$. Following the exact finite-$n$ wrong-codimension elimination of~\cite[Section~3]{ErikssonFactor1_2026}:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item For $q = 4$ at $\eta_0 = \frac{193}{1000}$: $c_4(\infty, 0) > \frac{6885}{10000}$, $\sqrt{1 - 4\eta_0} = \sqrt{0.228} \ge \frac{477493}{10^6}$, so $r_+ \ge \frac{738746}{10^6}$ and $r_- \le \frac{261254}{10^6}$. Then $r \ge d + 1$ gives $\lambda^*_4(n, d, 1, A) \le \frac{1}{4 r_+} < 0.3385 < c_4(\infty, 0)$, $r \le d - 1$ gives $\le \frac{1}{12} + \frac{4}{3}\frac{r_-}{1 - \eta_0} < 0.5150 < c_4(\infty, 0)$, and at $r = d$ we have $\Delta_1(A, C^*) \le \frac{r_- + \eta_0}{1 - \eta_0} \le \frac{454254}{807000} < 0.5629 < \frac{3}{2}(2 \cdot 0.6885 - 1) = 0.5655$, triggering exact finite-$n$ stability!
+  \item For $q = 5$ at $\eta_0 = \frac{196}{1000}$: $c_5(\infty, 0) > \frac{7603}{10000}$, $\sqrt{1 - 4\eta_0} = \sqrt{0.216} \ge \frac{464758}{10^6}$, so $r_+ \ge \frac{732379}{10^6}$ and $r_- \le \frac{267621}{10^6}$. Both wrong-codimension bounds ($0.2731$ and $0.4939$) lie well below $c_5(\infty, 0)$, and $\Delta_1 \le \frac{463621}{804000} < 0.5767 < \frac{3}{2}(2 \cdot 0.7603 - 1) = 0.7809$.
+  \item For all $q \ge 5$ at $\eta_0 = \frac{196}{1000}$: using $c_q(\infty, 0) > \frac{q - 2}{q - 1}$, the algebraic inequalities $\frac{1}{q r_+} < \frac{q - 2}{q - 1}$, $\frac{1}{q(q - 1)} + \frac{q}{q - 1}\frac{r_-}{1 - \eta_0} < \frac{q - 2}{q - 1}$, and $\Delta_1 < \frac{3(q - 3)}{2(q - 1)}$ hold universally for every integer $q \ge 5$ (\texttt{thm1\_\allowbreak q4\_193\_\allowbreak and\_\allowbreak q5\_196\_\allowbreak stability\_\allowbreak and\_\allowbreak wrong\_codim}, \texttt{thm1\_\allowbreak all\_\allowbreak q\_ge\_5\_\allowbreak wrong\_\allowbreak codim\_196}). \qedhere
+\end{itemize}
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:jbs_cliff}: Planar--Nonplanar JBS and Max-\texorpdfstring{$2$}{2}-Plane Non-Line Cliff}
+\label{sec:jbs_cliff}
+
+Fix a prime power $q \ge 3$, an integer $d \ge 2$, and a non-line subset $S \subseteq \F_q^{d+1}$ of size $k \ge 2$ with maximum line intersection $m := \max_L |L \cap S|$ (so $m \le k - 1$ when $k \le q$, and $2 \le m \le \min(k, q)$ for $k > q$). Recall that
+\begin{equation}
+\label{eq:point_decomp}
+  \lambda^*_q(\F_q^{d+1}, d, 1, S)
+  = \frac{1}{q} \sum_{x \in S} \frac{q - 1}{q^{d+1} - 1} \cdot \#\bigl\{\widetilde{H} \subset \PG(d, q) : \widetilde{H} \cap D_x = \emptyset\bigr\},
+\end{equation}
+where $D_x := \pi_x(S \setminus \{x\}) \subseteq \PG(d, q)$ is the set of projective directions from $x$ to $S \setminus \{x\}$, and $\widetilde{H}$ ranges over all $\frac{q^{d+1} - 1}{q - 1}$ projective hyperplanes of $\PG(d, q)$.
+
+\begin{lemma}[All-$d \ge 2$ Conditional Projective Avoidance Bound $u_{\mathrm{fix}}(q, a, b)$]
+\label{lem:fixed_ab}
+Let $d \ge 2$, let $D_x \subseteq \PG(d, q)$, and let $L_x \subseteq \PG(d, q)$ be a projective line such that $a := |D_x \cap L_x| \ge 1$ and $b := |D_x \setminus L_x| \ge 0$. Set $M := q + 1 - a$ and $\kappa := 1 + \frac{M - 1}{q}$. If $M \le 0$ then zero hyperplanes avoid $D_x$. Otherwise, define
+\[
+  h_{\mathrm{PZ}} := \frac{b M^2}{M + (b - 1)\kappa},
+  \qquad
+  h_{\mathrm{B2}} := \max_{1 \le b' \le b} \left(b' M - \binom{b'}{2}\kappa\right)
+  \quad (\text{and } 0 \text{ if } b = 0),
+\]
+and $\mathrm{rem}(q, a, b) := \max\bigl(0,\; M q - \max(h_{\mathrm{PZ}}, h_{\mathrm{B2}})\bigr)$. Then uniformly for \emph{every} $d \ge 2$:
+\begin{align*}
+  \frac{q - 1}{q^{d+1} - 1} \cdot \#\bigl\{\widetilde{H} \subset \PG(d, q) : \widetilde{H} \cap D_x = \emptyset\bigr\}
+  &\le \mathrm{rem}(q, a, b) \cdot \frac{(q - 1) q^{d - 2}}{q^{d+1} - 1} \\
+  &\le \mathrm{rem}(q, a, b) \cdot \frac{q - 1}{q^3 - 1}
+  =: u_{\mathrm{fix}}(q, a, b).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{H}_0 := \{\widetilde{H} \subset \PG(d, q) : \widetilde{H} \cap (D_x \cap L_x) = \emptyset\}$. Because $a \ge 1$, no $\widetilde{H} \in \mathcal{H}_0$ contains $L_x$, so each $\widetilde{H} \in \mathcal{H}_0$ meets $L_x$ in a unique point $p \in L_x \setminus D_x$ ($M$ choices). For each fixed $p \in L_x \setminus D_x$, the hyperplanes meeting $L_x$ only at $p$ number $\frac{q^d - 1}{q - 1} - \frac{q^{d-1} - 1}{q - 1} = q^{d-1}$, so $|\mathcal{H}_0| = M q \cdot q^{d-2}$.
+
+Let $B_x := D_x \setminus L_x$ ($|B_x| = b$). For any $v \in B_x$ and $p \in L_x \setminus D_x$, the hyperplanes through the line $\overline{pv}$ not containing $L_x$ (equivalently, not containing the $2$-plane $\mathrm{span}(L_x, v)$) number $\frac{q^{d-1} - 1}{q - 1} - \frac{q^{d-2} - 1}{q - 1} = q^{d-2}$; summing over all $M$ choices of $p$ gives $\deg_{\mathcal{H}_0}(v) = M \cdot q^{d-2}$. For any two distinct $v_1 \neq v_2 \in B_x$, let $\ell := \overline{v_1 v_2}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item If $\ell$ meets $L_x$ at a point $p_0$, then $\mathrm{codeg}_{\mathcal{H}_0}(v_1, v_2) = 0$ if $p_0 \in D_x \cap L_x$, and $\mathrm{codeg}_{\mathcal{H}_0}(v_1, v_2) = q^{d-2}$ if $p_0 \in L_x \setminus D_x$.
+  \item If $\ell \cap L_x = \emptyset$ (possible for $d \ge 3$), then for each $p \in L_x \setminus D_x$, $\mathrm{span}(p, \ell)$ is a $2$-plane and $\mathrm{span}(L_x, \ell)$ is a $3$-space, so the hyperplanes in $\mathcal{H}_0$ through $\ell$ number $M \cdot \bigl(\frac{q^{d-2} - 1}{q - 1} - \frac{q^{d-3} - 1}{q - 1}\bigr) = M \cdot q^{d-3} \le q^{d-2}$ (since $a \ge 1 \implies M \le q$).
+\end{itemize}
+Hence in all cases and for every $d \ge 2$, $\mathrm{codeg}_{\mathcal{H}_0}(v_1, v_2) \le q^{d-2} \le \kappa \cdot q^{d-2}$ (as $\kappa = 1 + \frac{M - 1}{q} \ge 1$). Letting $Z(\widetilde{H}) := |\widetilde{H} \cap B_x|$ on $\mathcal{H}_0$, we have $\sum_{\mathcal{H}_0} Z = b M q^{d-2}$ and $\sum_{\mathcal{H}_0} Z^2 \le \bigl(b M + b(b - 1)\kappa\bigr) q^{d-2}$. Applying Paley--Zygmund~\cite{PaleyZygmund1932} gives $\#\{\widetilde{H} \in \mathcal{H}_0 : Z(\widetilde{H}) \ge 1\} \ge h_{\mathrm{PZ}} q^{d-2}$, while Bonferroni-$2$ on any $b'$-subset of $B_x$ gives $\ge \bigl(b' M - \binom{b'}{2}\kappa\bigr) q^{d-2}$. Subtracting from $|\mathcal{H}_0| = M q \cdot q^{d-2}$ yields $\#\{\widetilde{H} : \widetilde{H} \cap D_x = \emptyset\} \le \mathrm{rem}(q, a, b) \cdot q^{d-2}$. Finally, $\frac{(q - 1) q^{d - 2}}{q^{d+1} - 1}$ is strictly decreasing in $d \ge 2$ (\texttt{thm2\_nonplanar\_avoidance\_monotone\_in\_d}), so it is maximized at $d = 2$ with value $\frac{q - 1}{q^3 - 1}$.
+\end{proof}
+
+Note that the unconditional projective bound $u_{\mathrm{base}}(q, r) := \max\bigl(0,\, \min\bigl(1 - \frac{r r_1}{1 + (r - 1)/q},\, 1 - r' r_1 + \frac{r'(r' - 1)}{2 q^2}\bigr)\bigr)$ with $r_1 := \frac{q^2 - 1}{q^3 - 1}$ and $r' := \min(r, q)$ is likewise valid uniformly for all $d \ge 2$, because $\frac{q^d - 1}{q^{d+1} - 1} \ge \frac{q^2 - 1}{q^3 - 1}$ and $\frac{q^{d-1} - 1}{q^{d+1} - 1} < \frac{1}{q^2}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:jbs_cliff}]
+Fix a line $L$ attaining $m = |L \cap S|$. Because $S$ is not contained in $L$, $\dim\mathrm{aff}(S) \ge 2$. We split into the two exhaustive geometric cases:
+
+\medskip
+\noindent\textbf{Case A: Non-planar ($\dim\mathrm{aff}(S) \ge 3$).}
+Choose an affine $2$-plane $\Pi_0 \supset L$ maximizing $M_L := |\Pi_0 \cap S|$. Since $\dim\mathrm{aff}(S) \ge 3$, every $2$-plane containing $L$ omits at least one point of $S$, while $L$ together with any point of $S \setminus L$ spans a $2$-plane containing at least $m + 1$ points of $S$; hence $M_L \in [m + 1, k - 1]$. Partition $S = (L \cap S) \sqcup ((\Pi_0 \cap S) \setminus L) \sqcup (S \setminus \Pi_0)$ of sizes $m$, $M_L - m$, and $k - M_L$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item For $x \in L \cap S$, let $L_x := \pi_x(\Pi_0 \setminus \{x\}) \subset \PG(d, q)$. Every line through $x$ carries at most $m - 1$ points of $S \setminus \{x\}$; the line $L$ itself supplies $1$ direction in $L_x$ absorbing the remaining $m - 1$ points of $L \cap S$, leaving $M_L - m$ points in $(\Pi_0 \cap S) \setminus L$ that span at least $\lceil (M_L - m)/(m - 1) \rceil$ additional directions in $L_x$. Thus $|D_x \cap L_x| \ge a_{\mathrm{on}} := 1 + \lceil (M_L - m)/(m - 1) \rceil$. Meanwhile the $k - M_L$ points of $S \setminus \Pi_0$ map outside $L_x$, giving $|D_x \setminus L_x| \ge b_{\mathrm{out}} := \lceil (k - M_L)/(m - 1) \rceil \ge 1$.
+  \item For $x \in (\Pi_0 \cap S) \setminus L$, taking $L_x := \pi_x(\Pi_0 \setminus \{x\})$, the $m$ points of $L \cap S$ lie on $m$ distinct lines through $x$ inside $\Pi_0$, and all $M_L - 1$ points of $(\Pi_0 \cap S) \setminus \{x\}$ span at least $\lceil (M_L - 1)/(m - 1) \rceil$ directions in $L_x$, so $|D_x \cap L_x| \ge a_{\mathrm{mid}} := \max(m, \lceil (M_L - 1)/(m - 1) \rceil)$ and $|D_x \setminus L_x| \ge b_{\mathrm{out}}$.
+  \item For $y \in S \setminus \Pi_0$, let $\Pi_y := \mathrm{span}(y, L)$ and $L_y := \pi_y(\Pi_y \setminus \{y\}) \subset \PG(d, q)$. First, the $m$ points of $L \cap S$ yield $m$ distinct directions in $D_y \cap L_y$, so $|D_y \cap L_y| \ge m$. Second, we get \emph{two} simultaneous lower bounds on $|D_y \setminus L_y|$: (a)~since $\Pi_y \cap \Pi_0 = L$, every line from $y$ to $(\Pi_0 \cap S) \setminus L$ meets $\Pi_0$ in a unique point, producing $M_L - m$ \emph{distinct} directions outside $L_y$; and (b)~by maximality of $M_L$, $|\Pi_y \cap S| \le M_L$, so at least $k - M_L$ points of $S$ lie outside $\Pi_y$, producing at least $b_{\mathrm{out}} = \lceil (k - M_L)/(m - 1) \rceil$ directions outside $L_y$. Hence $|D_y \setminus L_y| \ge b_y := \max(M_L - m, b_{\mathrm{out}})$!
+\end{itemize}
+Because $u_{\mathrm{fix}}(q, a, b)$ and $u_{\mathrm{base}}(q, a + b)$ are non-increasing in $a$ and $b$, substituting these bounds into~\eqref{eq:point_decomp} and maximizing over $M_L \in [m + 1, k - 1]$ yields Part~(i).
+
+\medskip
+\noindent\textbf{Case B: Planar ($S \subseteq \Pi \cong \AG(2, q)$).}
+An affine hyperplane $H \subseteq \F_q^{d+1}$ cannot contain $\Pi$ if $|H \cap S| = 1$ (since $k \ge 2$). Thus $H$ meets $\Pi$ in an affine line $\ell \subset \Pi$ with $|\ell \cap S| = 1$. For each of the $N_1(S)$ tangent lines $\ell \subset \Pi$, the number of affine $d$-flats $H \subset \F_q^{d+1}$ satisfying $H \cap \Pi = \ell$ is $\frac{q^d - 1}{q - 1} - \frac{q^{d-1} - 1}{q - 1} = q^{d-1}$ (hyperplanes through $\ell$ minus those containing $\Pi$). Dividing by the total number of affine $d$-flats $|\Aff_q(d + 1, d)| = q \cdot \frac{q^{d+1} - 1}{q - 1}$ gives
+\[
+  \lambda^*_q(\F_q^{d+1}, d, 1, S)
+  = \frac{N_1(S) \cdot q^{d-1}}{q \cdot \frac{q^{d+1} - 1}{q - 1}}
+  = \frac{N_1(S)}{q(q + 1)} \cdot \frac{q^{d-1}(q^2 - 1)}{q^{d+1} - 1}
+  < \frac{N_1(S)}{q(q + 1)}
+\]
+for every $q \ge 3$ and $d \ge 2$ (\texttt{thm2\_planar\_projection\_factor\_lt\_one}). Now we bound $N_1(S)$ in $\AG(2, q)$ by three exact inequalities:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{(B1) Per-point tangent cap:} Each $x \in L \cap S$ lies on at least $r_{\mathrm{on}} := 1 + \lceil (k - m)/(m - 1) \rceil$ secants, hence at most $\max(0, q + 1 - r_{\mathrm{on}})$ tangents; each $x \in S \setminus L$ lies on at least $r_{\mathrm{off}} := \max(m, \lceil (k - 1)/(m - 1) \rceil)$ secants, hence at most $\max(0, q + 1 - r_{\mathrm{off}})$ tangents. Summing gives $N_1(S) \le N_1^{(\mathrm{B1})} := m \max(0, q + 1 - r_{\mathrm{on}}) + (k - m)\max(0, q + 1 - r_{\mathrm{off}})$.
+  \item \emph{(B2) Jamison--Brouwer--Schrijver + pair-covering bound:} Since $\AG(2, q)$ has $q(q + 1)$ lines partitioned into $0$-secants ($N_0$), tangents ($N_1$), and $\ge 2$-secants ($N_{\ge 2}$): by the Jamison~\cite{Jamison1977} / Brouwer--Schrijver~\cite{BrouwerSchrijver1978} affine blocking theorem (if $k < 2 q - 1$, $S$ cannot meet every line of $\AG(2, q)$; in fact, adding one point per missed line cannot block $\AG(2, q)$ until the total size reaches $2 q - 1$), we have $N_0 \ge \max(0, 2 q - 1 - k)$! Simultaneously, every line carries at most $\binom{m}{2}$ pairs of points of $S$, so $N_{\ge 2} \ge \lceil k(k - 1)/(m(m - 1)) \rceil$. Therefore
+  \[
+    N_1(S) = q(q + 1) - N_0 - N_{\ge 2}
+    \le N_1^{(\mathrm{B2})} := \max\Bigl(0,\; q(q + 1) - \max(0, 2 q - 1 - k) - \Bigl\lceil \frac{k(k - 1)}{m(m - 1)} \Bigr\rceil\Bigr).
+  \]
+  \item \emph{(B3) $L \cap S$ secant incidence bound:} Let $\mathcal{S}_L$ be the set of lines $\ell \neq L$ in $\Pi$ that meet $L \cap S$ in a point AND meet $S \setminus L$ in at least one point. Each $x \in L \cap S$ has $q$ lines other than $L$ through it, so the number of tangents through $L \cap S$ is $m q - |\mathcal{S}_L|$. Clearly $|\mathcal{S}_L| \ge m(r_{\mathrm{on}} - 1)$. Moreover, letting $c(\ell) := |\ell \cap (S \setminus L)|$ for $\ell \in \mathcal{S}_L$ and $R := k - m = |S \setminus L|$, we have $\sum_{\ell \in \mathcal{S}_L} c(\ell) = m R$ (every pair $(x, y) \in (L \cap S) \times (S \setminus L)$ determines a unique line $\ell \in \mathcal{S}_L$) and $\sum_{\ell \in \mathcal{S}_L} \binom{c(\ell)}{2} \le \binom{R}{2}$ (every pair in $S \setminus L$ lies on at most one line in $\mathcal{S}_L$). Using the identity $c - 1 \le \binom{c}{2}$ for all integers $c \ge 1$ (\texttt{thm2\_bonferroni\_c\_minus\_1\_le\_choose2}),
+  \[
+    |\mathcal{S}_L| = \sum_{\ell \in \mathcal{S}_L} \bigl(c(\ell) - (c(\ell) - 1)\bigr) \ge m R - \binom{R}{2}.
+  \]
+  Likewise, Cauchy--Schwarz gives $\sum_{\ell \in \mathcal{S}_L} c(\ell)^2 \le m R + R(R - 1) = R(k - 1)$, so $|\mathcal{S}_L| \ge \lceil (m R)^2 / (R(k - 1)) \rceil = \lceil m^2 R / (k - 1) \rceil$. Hence $N_1(S) \le N_1^{(\mathrm{B3})} := \max(0, m q - \mathrm{sec}_L) + (k - m)\max(0, q + 1 - r_{\mathrm{off}})$ where $\mathrm{sec}_L := \max\bigl(m(r_{\mathrm{on}} - 1),\, m R - \binom{R}{2},\, \lceil m^2 R/(k - 1) \rceil\bigr)$.
+\end{itemize}
+Taking $\max(\text{Case A}, \text{Case B})$ over $m$ and combining with the prior baseline and the Johnson--Paley--Zygmund ceiling $(q - 1) k / ((q - 1) k + (k - q)^2)$ ($k > q$) gives $\mathrm{drop}^{\mathrm{C48}}_q(k)$. Direct exact rational computation verifies all $13$ boosted values in Table~\ref{tab:dmin_boost} (\texttt{thm2\_\allowbreak all\_13\_\allowbreak c48\_\allowbreak dmin\_\allowbreak boost\_\allowbreak verified}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact all-$d \ge 2$ non-line drop boost $d_{\min}^{\mathrm{new}}(q) / d_{\min}^{\mathrm{C47}}(q)$ across all $13$ previously open prime powers (Baer squares marked with $\star$; newly exact fields marked with $\dagger$).}
+\label{tab:dmin_boost}
+\small
+\begin{tabular}{@{}rccccrcccc@{}}
+\toprule
+$q$ & Prior $d_{\min}^{\mathrm{C47}}$ & New $d_{\min}^{\mathrm{new}}$ & Boost & Status & $q$ & Prior $d_{\min}^{\mathrm{C47}}$ & New $d_{\min}^{\mathrm{new}}$ & Boost & Status \\
+\midrule
+$3$ & $2/117$ & $11/117$ & $5.50\times$ & Open & $13^\dagger$ & $45/1678$ & $9/182$ & $1.84\times$ & \textbf{EXACT} \\
+$4$ & $1/20$ & $1/10$ & $2.00\times$ & Open & $16^{\star\dagger}$ & $3/272$ & $11/272$ & $3.67\times$ & \textbf{EXACT} \\
+$5$ & $39/775$ & $1/10$ & $1.99\times$ & Open & $19^\dagger$ & $324/15111$ & $3/95$ & $1.47\times$ & \textbf{EXACT} \\
+$7$ & $15/287$ & $1/14$ & $1.37\times$ & Open & $23^\dagger$ & $18/1812$ & $5/184$ & $2.74\times$ & \textbf{EXACT} \\
+$8$ & $7/200$ & $5/72$ & $1.98\times$ & Open & $25^{\star\dagger}$ & $2/325$ & $3/130$ & $3.75\times$ & \textbf{EXACT} \\
+$9^\star$ & $1/45$ & $7/90$ & $3.50\times$ & Open & $49^{\star\dagger}$ & $6/2450$ & $85/6321$ & $5.49\times$ & \textbf{EXACT} \\
+$11$ & $279/6308$ & $7/132$ & $1.20\times$ & Open & \multicolumn{5}{c}{\textit{All $4$ Baer squares boosted $3.50\times$--$5.49\times$!}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:exact_q13}: Concave Quadratic Moment Duality and Exactness for All \texorpdfstring{$q \ge 13$}{q >= 13}}
+\label{sec:exact_q13}
+
+Fix a prime power $q \ge 4$, $d \ge 2$, and a subset $A \subseteq \F_q^n$ of density $\alpha$ with mean $(d + 1)$-flat cardinality $\lambda := \alpha q^{d+1}$. For a uniformly random $(d + 1)$-flat $W \in \Aff_q(n, d + 1)$, let $K := |W \cap A|$ and let $E_{\mathrm{line}}$ be the event that $W \cap A$ is an affine line (so $K = q$). Recall from~\cite[Section~4]{ErikssonFactor1_2026}:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $\E[K] = \lambda$, $\E[K(K - 1)] \le m_d \lambda^2$ where $m_2 := \frac{q^3 - 1}{q^3}$ (for $d = 2$) and $m_d := 1$ (for $d \ge 3$);
+  \item If $A$ lies outside the stability regime of Theorem~\ref{thm:anchor} ($\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$), then the line probability $p_{\mathrm{line}} := \Prob(E_{\mathrm{line}})$ satisfies the coupled Paley--Zygmund upper bound
+  \begin{equation}
+  \label{eq:pline_ub}
+    p_{\mathrm{line}} \le P_{q, d, \eta_0}(\lambda) := \frac{(1 - \eta_0)\, m_d\, \lambda^2}{q(q - 1) + (1 - q^{-d})\lambda};
+  \end{equation}
+  \item Every line section $W \cap A$ achieves single-hit density $\frac{q - 1}{q} + \mathrm{exc}_{q, d}$, where $\mathrm{exc}_{q, d} := \frac{q - 1}{q(q^{d+1} - 1)}$ (decreasing in $d$), while every non-line section of size $k$ drops by at least $\mathrm{drop}^{\mathrm{C48}}_q(k)$ (for $0 \le k \le 2 q$) and at least $\mathrm{drop}_{\mathrm{JP}}(q, k) := \frac{q - 1}{q} - \frac{(q - 1) k}{(q - 1) k + (k - q)^2}$ (for all $k > q$). Thus
+  \begin{equation}
+  \label{eq:deficit_def}
+    \Delta(A) := \left(1 - \frac{1}{q}\right) - \lambda^*_q(n, d, 1, A)
+    \ge \E\bigl[\mathrm{drop}_q(K)\cdot 1_{\neg E_{\mathrm{line}}} - \mathrm{exc}_{q, d}\cdot 1_{E_{\mathrm{line}}}\bigr].
+  \end{equation}
+\end{itemize}
+
+\begin{lemma}[Exact $4$-Parameter Concave Quadratic Moment Duality]
+\label{lem:concave_dual}
+Fix $q \ge 4$, $d \ge 2$, $\eta_0 \in (0, \frac{1}{4})$, a cutoff integer $K_0 \ge 2 q$, a target deficit $\tau > 0$, and an interval $[\lambda_{\min}, \lambda_{\max}] \subset (0, \infty)$. Suppose rational constants $(c_0, c_1, c_2^-, \gamma)$ with $c_2^- > 0$ and $\gamma \ge 0$ satisfy:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Finite table $k = 0, \ldots, K_0$)} $c_0 + c_1 k - c_2^- k(k - 1) \le \mathrm{drop}^{\mathrm{C48}}_q(k)$ for every integer $0 \le k \le K_0$;
+  \item \emph{(All $k > K_0$ to $+\infty$ via parabola peak)} $c_0 + \frac{(c_1 + c_2^-)^2}{4 c_2^-} \le \mathrm{drop}_{\mathrm{JP}}(q, K_0 + 1)$;
+  \item \emph{(Line-event inequality)} $c_0 + c_1 q - c_2^- q(q - 1) - \gamma \le -\mathrm{exc}_{q, d}$;
+  \item \emph{(Concave endpoints)} $L(\lambda_{\min}) > \tau$ and $L(\lambda_{\max}) > \tau$, where
+  \[
+    L(\lambda) := c_0 + c_1 \lambda - c_2^- m_d \lambda^2 - \gamma\, P_{q, d, \eta_0}(\lambda).
+  \]
+\end{enumerate}
+Then $\Delta(A) > \tau$ for \emph{every} set $A \subseteq \F_q^n$ outside the $\eta_0$-stability regime whose mean cardinality satisfies $\lambda \in [\lambda_{\min}, \lambda_{\max}]$.
+\end{lemma}
+
+\begin{proof}
+First, for every real $k$, completing the square gives
+\[
+  4 c_2^-\bigl(c_0 + c_1 k - c_2^- k(k - 1)\bigr)
+  = 4 c_2^- c_0 + (c_1 + c_2^-)^2 - (2 c_2^- k - c_1 - c_2^-)^2
+  \le 4 c_2^- c_0 + (c_1 + c_2^-)^2
+\]
+(\texttt{thm3\_\allowbreak parabola\_\allowbreak peak\_\allowbreak identity}). Since $\mathrm{drop}_{\mathrm{JP}}(q, k)$ is strictly increasing in $k > q$ (\texttt{thm3\_\allowbreak drop\_\allowbreak jp\_\allowbreak strictly\_\allowbreak increasing}), Condition~(2) implies $c_0 + c_1 k - c_2^- k(k - 1) \le \mathrm{drop}_{\mathrm{JP}}(q, K_0 + 1) \le \mathrm{drop}_{\mathrm{JP}}(q, k)$ for \emph{every} integer $k > K_0$! Combined with Condition~(1) and Condition~(3), the pointwise inequality
+\[
+  \mathrm{drop}_q(K)\cdot 1_{\neg E_{\mathrm{line}}} - \mathrm{exc}_{q, d}\cdot 1_{E_{\mathrm{line}}}
+  \ge c_0 + c_1 K - c_2^- K(K - 1) - \gamma\, 1_{E_{\mathrm{line}}}
+\]
+holds on every outcome of $W$. Taking expectations, using $\E[K] = \lambda$, $\E[K(K - 1)] \le m_d \lambda^2$ (with $c_2^- > 0$), and $p_{\mathrm{line}} \le P_{q, d, \eta_0}(\lambda)$ (with $\gamma \ge 0$), yields $\Delta(A) \ge L(\lambda)$.
+
+Finally, we prove that $L(\lambda)$ is strictly concave on $(0, \infty)$: the quadratic term $-c_2^- m_d \lambda^2$ is strictly concave ($c_2^- > 0$), and for $f(x) := \frac{x^2}{a + b x}$ with $a = q(q - 1) > 0$ and $b = 1 - q^{-d} > 0$, setting $s := x_1 + x_2$ and $p := x_1 x_2$, clearing the positive denominator $2(a + b x_1)(a + b x_2)(2 a + b s)$ of $\frac{f(x_1) + f(x_2)}{2} - f\bigl(\frac{x_1 + x_2}{2}\bigr)$ yields the exact algebraic identity
+\[
+  (2 a + b s)\bigl(a(s^2 - 2 p) + b p s\bigr) - s^2(a^2 + a b s + b^2 p)
+  = a^2(s^2 - 4 p) = a^2(x_2 - x_1)^2 \ge 0
+\]
+(\texttt{thm3\_\allowbreak concavity\_\allowbreak rational\_\allowbreak convexity\_\allowbreak identity}), proving $f(x)$ is convex on $(0, \infty)$ and hence $-\gamma P_{q, d, \eta_0}(\lambda)$ is concave on $(0, \infty)$! By concavity, $\min_{\lambda \in [\lambda_{\min}, \lambda_{\max}]} L(\lambda) = \min(L(\lambda_{\min}), L(\lambda_{\max})) > \tau$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact_q13}]
+Fix $\eta_0 = \frac{196}{1000}$. By Theorem~\ref{thm:anchor}(iv), any set $A \subseteq \F_q^n$ ($q \ge 13$) attaining $\lambda^*_q(n, d, 1, A) \ge p_1(n, d)$ with $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ must be a codimension-$d$ affine subspace. Assume therefore $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$, and note the exact target deficit is $\tau_2 := \frac{q - 1}{q^3}$ for $d = 2$ and $\tau_3 := \frac{1}{q^2} > (1 - \frac{1}{q}) - c_q(d, 0)$ for all $d \ge 3$ (since $c_q(d, 0) > c_q(\infty, 0) > 1 - \frac{1}{q} - \frac{1}{q^2}$ for $q \ge 13$; specifically, for $q = 13$ we verify $c_{13}(\infty, 0) > \frac{155}{169} = 1 - \frac{1}{13} - \frac{1}{169}$).
+
+\medskip
+\noindent\textbf{Part (i) (Direct $B_{\mathrm{cut}}(q)$ for $q \in \{16, 19, 23, 25, 49\}$).}
+Recall from~\cite[Section~4]{ErikssonFactor1_2026} that setting $A_q := \min_{1 \le u \le q} \mathrm{drop}^{\mathrm{C48}}_q(q + u)/u$, $U_{\mathrm{cut}} := \lfloor \mathrm{drop}_{\mathrm{JP}}(q, 2 q)/A_q \rfloor \ge q$, and $B_{\mathrm{cut}}(q) := \mathrm{drop}_{\mathrm{JP}}(q, q + U_{\mathrm{cut}})$, any set with $\lambda = q + u \ge q + t$ ($t > 0$ in the monotonicity interior $A_q(t^2 + q + t) < 2 B_{\mathrm{cut}} t$) satisfies $\Delta(A) \ge F_{A_q, B_{\mathrm{cut}}}(t) - \mathrm{exc}_{q, d}$, where $F_{A, B}(t) := A t - \frac{A^2(t^2 + q + t)}{4 B}$ (\texttt{thm3\_\allowbreak d2\_\allowbreak gap\_\allowbreak and\_\allowbreak F\_\allowbreak monotonicity}). Meanwhile, for $\lambda \le q + t$, $\Delta(A) \ge (1 - P_{q, d, \eta_0}(q + t))\, d_{\min}(q) - P_{q, d, \eta_0}(q + t)\, \mathrm{exc}_{q, d}$. Table~\ref{tab:exact5} displays the exact verified rational certificates for all $5$ prime powers $q \in \{16, 19, 23, 25, 49\}$ across both $d = 2$ and all $d \ge 3$ (\texttt{thm3\_\allowbreak exact\_5\_\allowbreak bcut\_\allowbreak 16\_19\_23\_25\_49\_\allowbreak verified}).
+
+\begin{table}[t]
+\centering
+\caption{Exact rational $B_{\mathrm{cut}}(q)$ certificates at $\eta_0 = \frac{196}{1000}$ settling $q \in \{16, 19, 23, 25, 49\}$ for all $d \ge 2$.}
+\label{tab:exact5}
+\small
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+$q$ & $d_{\min}(q)$ & $A_q$ & $U_{\mathrm{cut}}$ & $B_{\mathrm{cut}}(q)$ & $t$ & $d = 2$ ratio & $d \ge 3$ ratio \\
+\midrule
+$16$ & $11/272$ & $11/1632$ & $42$ & $4265/7024$ & $77/100$ & $1.233\times$ & $1.233\times$ \\
+$19$ & $3/95$ & $1/190$ & $55$ & $53118/82783$ & $81/100$ & $1.456\times$ & $1.456\times$ \\
+$23$ & $5/184$ & $5/1288$ & $77$ & $11658/16997$ & $95/100$ & $1.864\times$ & $1.864\times$ \\
+$25$ & $3/130$ & $3/910$ & $91$ & $39192/55325$ & $97/100$ & $1.928\times$ & $1.928\times$ \\
+$49$ & $85/6321$ & $246/179585$ & $231$ & $121328/155869$ & $147/100$ & $4.758\times$ & $4.758\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\noindent\textbf{Part (ii) (Exact determination for $q = 13$ via Lemma~\ref{lem:concave_dual} + $B_{\mathrm{cut}}(13)$).}
+First, if $\lambda \le q \cdot c_q(d, 0)$, the trivial union bound $\lambda^*_q(n, d, 1, A) \le \lambda/q$ immediately forces $\lambda^*_q(n, d, 1, A) \le c_q(d, 0)$ (with strict inequality unless $K \in \{0, 1\}$ almost surely, impossible for $n > d$ at $p_1(n, d) > c_q(d, 0)$). Specifically, for $q = 13$: at $d = 2$, $13 \cdot c_{13}(2, 0) = \frac{12 \cdot 168}{169}$; for all $d \ge 3$, $13 \cdot c_{13}(d, 0) > 13 \cdot c_{13}(\infty, 0) > \frac{155}{13}$.
+
+Second, for $\lambda \ge 13 + t$ with $t = \frac{67}{100}$: $A_{13} = \frac{9}{910}$, $U_{\mathrm{cut}} = 27$, $B_{\mathrm{cut}}(13) = \frac{212}{403}$, and $F_{A_{13}, B_{\mathrm{cut}}}(\frac{67}{100}) - \mathrm{exc}_{13, d}$ strictly exceeds $\frac{12}{13^3}$ ($d = 2$) and $\frac{1}{13^2}$ ($d \ge 3$).
+
+Third, on the remaining compact interval $\lambda \in [\lambda_{\min}, \frac{1367}{100}]$, Lemma~\ref{lem:concave_dual} with $K_0 = 520$ (exact table $0 \le k \le 520$, parabola peak $\le \mathrm{drop}_{\mathrm{JP}}(13, 521) \approx 0.899423$ certifying all $k \ge 521$ to $+\infty$) closes \emph{both} $d = 2$ and all $d \ge 3$ with the explicit rational duals in Table~\ref{tab:duals} (\texttt{thm3\_\allowbreak q13\_\allowbreak exact\_d2\_\allowbreak and\_all\_d3\_\allowbreak dual\_\allowbreak verified}).
+
+\medskip
+\noindent\textbf{Part (iii) (Exact partition).} Among all $48$ prime powers in $[3, 151]$, $35$ were settled in~\cite{ErikssonFactor1_2026} (plus all $q \ge 157$ in~\cite{ErikssonClosure2026}), $6$ new prime powers $\{13, 16, 19, 23, 25, 49\}$ are settled above, and $7$ remain open: $\{3, 4, 5, 7, 8, 9, 11\}$, every one strictly below $13$ (\texttt{thm3\_\allowbreak 48\_\allowbreak prime\_power\_\allowbreak partition\_\allowbreak only\_7\_open}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact rational $4$-parameter concave quadratic moment dual certificates (Lemma~\ref{lem:concave_dual}) at $\eta_0 = \frac{196}{1000}$, certifying ALL integers $k \in \Z_{\ge 0}$ to $+\infty$ and the full continuous interval $[\lambda_{\min}, \lambda_{\max}]$.}
+\label{tab:duals}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $c_0$ & $c_1$ & $c_2^-$ & $\gamma$ & $K_0$ & $[\lambda_{\min}, \lambda_{\max}]$ & Endpoint ratio \\
+\midrule
+$q = 13$, $d = 2$ & $-\frac{17651}{10^6}$ & $\frac{759}{2\cdot 10^5}$ & $\frac{79}{2\cdot 10^7}$ & $\frac{31489}{10^6}$ & $520$ & $[\frac{2016}{169}, \frac{1367}{100}]$ & $1.026\times$ / $1.026\times$ \\
+$q = 13$, $d \ge 3$ & $-\frac{2139}{125000}$ & $\frac{941}{250000}$ & $\frac{389}{10^8}$ & $\frac{15623}{500000}$ & $520$ & $[\frac{155}{13}, \frac{1367}{100}]$ & $1.005\times$ / $1.005\times$ \\
+$q = 5$, $d = 2$ ($\frac{1}{9 q^2}$) & $-\frac{3553}{10^5}$ & $\frac{3849}{2\cdot 10^5}$ & $\frac{3001}{2.5\cdot 10^7}$ & $\frac{32373}{500000}$ & $220$ & $[\frac{179}{45}, \frac{556}{100}]$ & $1.020\times$ / $1.019\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:universal_breaking}: Complete Universal \texorpdfstring{$O(1)$}{O(1)}-Constant \texorpdfstring{$\Theta(q^{-2})$}{Theta(q(-2))} Breaking}
+\label{sec:universal}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal_breaking}]
+For every prime power $q \ge 13$ and every $d \ge 2$, Theorem~\ref{thm:exact_q13} yields $\lambda^*_q(d, 1) = c_q(d, 0) \le 1 - \frac{1}{q} - \frac{q - 1}{q^3} < 1 - \frac{1}{q} - \frac{1}{2 q^2}$ (since $\frac{q - 1}{q} \ge \frac{12}{13} > \frac{1}{2}$), so every claimed inequality holds automatically for all $q \ge 13$. It remains to verify the $7$ prime powers $q \in \{3, 4, 5, 7, 8, 9, 11\}$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{$q = 3$, $d \ge 3$:} The published ternary bound $\lambda^*_3(d, 1) \le \frac{809}{1250}$~\cite{ErikssonCoprime2026} satisfies $\frac{809}{1250} < \frac{2}{3} - \frac{1}{12 \cdot 3^2} < \frac{2}{3} - \frac{1}{19 \cdot 3^2}$.
+  \item \emph{Direct $B_{\mathrm{cut}}$ profiles on $\{4, 5, 7, 8, 9, 11\}$:} Using Theorem~\ref{thm:anchor} ($\eta_0 = \frac{193}{1000}$ at $q = 4$; $\eta_0 = \frac{196}{1000}$ for $q \ge 5$) and a valid slope $A \le A_q$ (taking $A = \frac{3}{4} A_4$ at $q = 4$ and $A = \frac{4}{5} A_5$ at $q = 5$ to raise $U_{\mathrm{cut}}$ and hence $B_{\mathrm{cut}}$), both Subcase~2a ($\lambda \le q + t$) and Subcase~2b ($\lambda \ge q + t$) strictly beat $\frac{1}{C q^2}$ for all $7$ profiles in Table~\ref{tab:smallq}. Notice in particular $q = 4$, $d \ge 3$, $C = 19$---the first-ever $B_{\mathrm{cut}}$ breaking of $q = 4$, completing zero-exception universal $O(1)$-constant breaking across \emph{all} $q \ge 3$ ($d \ge 3$)!
+  \item \emph{$q = 5$, $d = 2$ beating $\frac{1}{9 q^2} = \frac{1}{225}$:} For $\lambda \le 5(\frac{4}{5} - \frac{1}{225}) = \frac{179}{45}$, the union bound $\lambda^*_5 \le \lambda/5$ gives $\Delta(A) \ge \frac{1}{225}$. For $\lambda \ge 5 + \frac{56}{100}$, Subcase~2b with $A = \frac{4}{5} A_5 = \frac{4}{155}$, $U_{\mathrm{cut}} = 7$, $B_{\mathrm{cut}} = \frac{148}{485}$ beats $\frac{1}{225}$. On $[\frac{179}{45}, \frac{556}{100}]$, Lemma~\ref{lem:concave_dual} with $K_0 = 220$ and the explicit rational dual in Table~\ref{tab:duals} strictly beats $\frac{1}{225}$!
+\end{enumerate}
+Every inequality in~(1)--(3) is formally kernel-verified by the Lean theorem \texttt{thm4\_\allowbreak small\_\allowbreak q\_\allowbreak bcut\_\allowbreak and\_\allowbreak q5\_\allowbreak q3\_\allowbreak breaking\_\allowbreak verified}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Verified rational $B_{\mathrm{cut}}(q)$ breaking profiles on $q \in \{4, 5, 7, 8, 9, 11\}$ (all $d \ge d_0$).}
+\label{tab:smallq}
+\small
+\begin{tabular}{@{}rcccccccc@{}}
+\toprule
+$q$ & $d_0$ & $C$ & $\eta_0$ & $d_{\min}(q)$ & $A$ & $U_{\mathrm{cut}}$ & $B_{\mathrm{cut}}$ & $t$ \\
+\midrule
+$4$ & $3$ & $19$ & $193/1000$ & $1/10$ & $1/40$ & $6$ & $13/44$ & $35/100$ \\
+$5$ & $3$ & $7$ & $196/1000$ & $1/10$ & $4/155$ & $7$ & $148/485$ & $41/100$ \\
+$7$ & $2$ & $5$ & $196/1000$ & $1/14$ & $1/56$ & $12$ & $125/301$ & $47/100$ \\
+$7$ & $3$ & $4$ & $196/1000$ & $1/14$ & $1/56$ & $12$ & $125/301$ & $46/100$ \\
+$8$ & $2$ & $3$ & $196/1000$ & $5/72$ & $5/288$ & $13$ & $259/632$ & $50/100$ \\
+$9$ & $2$ & $2$ & $196/1000$ & $7/90$ & $37/2205$ & $14$ & $346/855$ & $57/100$ \\
+$11$ & $2$ & $2$ & $196/1000$ & $7/132$ & $7/660$ & $24$ & $2705/5093$ & $61/100$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Formal Verification, Reproducibility, and Trust Boundary}
+\label{sec:verification}
+
+All computational and algebraic steps are formally verified and publicly reproducible in the MIT-licensed repository \url{https://github.com/lluiseriksson/affine-subspace-exact-q13}:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Zero-dependency Lean~4.31.0 formalization:} The constructive module \texttt{FiniteField\allowbreak Affine\allowbreak StatsQ13.\allowbreak MainTheorems} builds with \texttt{0 sorry}, \texttt{0 warnings}, and \texttt{0 Mathlib} dependencies, proving $20$ audited theorems checked via \texttt{\#print axioms} in \texttt{AuditAxioms.lean}: \textbf{$7$ theorems depend on zero axioms}, \textbf{$1$ theorem} (\texttt{thm3\_\allowbreak d2\_\allowbreak gap\_\allowbreak and\_\allowbreak F\_\allowbreak monotonicity}) depends only on \texttt{[propext]}, and \textbf{$12$ theorems} depend only on \texttt{[propext, Quot.sound]}---with \textbf{zero uses of \texttt{Classical.choice}}.
+  \item \emph{Dual zero-float Python verifiers:} Both \texttt{verify\_\allowbreak zero\_\allowbreak float.py} ($6/6$ checks) and the independently written \texttt{verify\_\allowbreak independent.py} ($4/4$ checks) audit their own ASTs to guarantee zero float literals, zero \texttt{float()} calls, and stdlib-only imports, independently recomputing every Case~A/Case~B non-line drop table, all $B_{\mathrm{cut}}$ bounds, all concave dual certificates ($k = 0 \ldots 520$ and $k = 0 \ldots 220$ plus global parabola peak), and all Theorem~\ref{thm:anchor}--\ref{thm:universal_breaking} inequalities in exact \texttt{fractions.Fraction} arithmetic.
+  \item \emph{Explicit trust boundary:} The Lean~4.31.0 kernel formally verifies the bivariate ring reflection engine over \texttt{Int} and any \texttt{OrderedCommRing R}, the anchor averaging bound, the $3\sqrt{3} - 5$ and $\frac{\sqrt{2} - 1}{2}$ closure thresholds, exact finite-$n$ stability and wrong-codimension elimination for $q = 4$ ($\eta_0 = 0.193$) and all $q \ge 5$ ($\eta_0 = 0.196$), the Bonferroni incidence bound $2(c - 1) \le c(c - 1)$, all-$d \ge 2$ planar and non-planar projective projection factors, the $13$-field $d_{\min}$ boost table, $F_{A, B}$ monotonicity, the parabola-peak and rational-concavity identities, strict monotonicity of $\mathrm{drop}_{\mathrm{JP}}(q, k)$, all $5$ direct $B_{\mathrm{cut}}$ certificates ($16, 19, 23, 25, 49$), both $q = 13$ concave dual certificates (all $k \in \Z_{\ge 0}$ to $+\infty$), the $48 = 35 + 6 + 7$ prime-power partition, and all $q \in \{3, 4, 5, 7, 8, 9, 11\}$ universal breaking certificates (including $q = 5, d = 2$). The geometric set-theoretic derivations linking Hamming triangle inequalities, Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978}, and Case~A/B projective incidence counting to the rational tables are proved completely in Sections~\ref{sec:anchor}--\ref{sec:jbs_cliff} and independently cross-checked by the two zero-float Python verifiers.
+\end{enumerate}
+
+\paragraph{Open Problems (The Final $7$ Prime Powers).}
+Only $\{3, 4, 5, 7, 8, 9, 11\}$ remain open in all of mathematics for exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$. Three concrete avenues now beckon: (i)~sharpening the planar $0$-secant count in $\AG(2, p)$ for prime $p \in \{5, 7, 11\}$ via Blokhuis~\cite{Blokhuis1994} / R\'edei--Sz\H{o}nyi blocking-set bounds ($N_0 \ge 3(p + 1)/2 - \dots$) and tightening Lemma~\ref{lem:fixed_ab}'s codegree constant $\kappa = 1 + \frac{M - 1}{q}$ down to its exact projective value $1$; (ii)~pushing affine-line closure rigidity past $3\sqrt{3} - 5 \approx 0.19615$ toward $\frac{1}{4}$; and (iii)~resolving the universal finite-group tail-sum conjecture~\cite{ErikssonFactor1_2026}.
+
+{\raggedright
+\begin{thebibliography}{12}
+
+\bibitem{Blokhuis1994}
+A.~Blokhuis,
+\emph{On the size of a blocking set in $\PG(2, p)$},
+Combinatorica \textbf{14} (1994), 111--114.
+
+\bibitem{BoseBurton1966}
+R.~C.~Bose and R.~C.~Burton,
+\emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes},
+J.~Combin.\ Theory \textbf{1} (1966), 96--104.
+
+\bibitem{BrouwerSchrijver1978}
+A.~E.~Brouwer and A.~Schrijver,
+\emph{The blocking number of an affine space},
+J.~Combin.\ Theory Ser.~A \textbf{24} (1978), 251--253.
+
+\bibitem{Bruen1971}
+A.~A.~Bruen,
+\emph{Blocking sets in finite projective planes},
+SIAM J.~Appl.\ Math.\ \textbf{21} (1971), 380--392.
+
+\bibitem{ErikssonCoprime2026}
+L.~Eriksson,
+\emph{The Coprime Affine-Subspace $1$-Hitting Barrier in $\F_q^n$, Sharp Ternary Asymptotics $\lambda^*_3(d, 1) \le 809/1250$, and Exact Uniqueness in $\F_q^2$},
+AIRR.SCIENCE \texttt{ARR-2026-681SBF3WQX9MTSW6} (2026).
+
+\bibitem{ErikssonExact2026}
+L.~Eriksson,
+\emph{Exact Determination of the Affine-Subspace $1$-Hitting Threshold $\lambda^*_q(d, 1) = \prod_{i=1}^d (1 - q^{-i})$ for Large Finite Fields and Universal $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling},
+AIRR.SCIENCE \texttt{ARR-2026-12NAJK3WHW9HJVBS} (2026).
+
+\bibitem{ErikssonSharp2026}
+L.~Eriksson,
+\emph{Sharp Quantitative $L^1$ Stability of the Affine-Subspace $1$-Hitting Problem, $65\times$ Reduction of the Exact Threshold $q_0$, and Unconditional $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling Across All Prime Powers $q \ge 3$},
+AIRR.SCIENCE \texttt{ARR-2026-77AHEGFZCG81ZB5M} (2026).
+
+\bibitem{ErikssonClosure2026}
+L.~Eriksson,
+\emph{Elementary Affine-Line Closure Rigidity in $\F_q^n$, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Down to $q \ge 157$, $O(1)$-Constant Universal $\Theta(q^{-2})$ Breaking, and Conic Freiman--Kneser Structure},
+AIRR.SCIENCE \texttt{ARR-2026-6XG0C8JXNX9C18EY} (2026).
+
+\bibitem{ErikssonConic2026}
+L.~Eriksson,
+\emph{$\Omega(q)$ Conic Doubling in $\F_q^3$, Symmetric Ternary Affine-Line Closure Rigidity, Non-Square Hyperplane-Cliff Amplification, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $20$ New Prime Powers Down to $q = 37$},
+AIRR.SCIENCE \texttt{ARR-2026-27NJFP2FZX8MTAGP} (2026).
+
+\bibitem{ErikssonFactor1_2026}
+L.~Eriksson,
+\emph{Sharp Factor-$1$ Affine-Line Spectral Gaps Across All Prime Powers $q \ge 3$, $\frac{3}{16}$-Closure Rigidity, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $15$ New Prime Powers Down to $q = 17$ (Including Baer Squares $64, 81, 121$), and Sharpened Universal $O(1)$-Constant $\Theta(q^{-2})$ Breaking},
+AIRR.SCIENCE \texttt{ARR-2026-1NTM6KM2NK81S8VE} (2026).
+
+\bibitem{Jamison1977}
+R.~E.~Jamison,
+\emph{Covering finite fields with cosets of subspaces},
+J.~Combin.\ Theory Ser.~A \textbf{22} (1977), 253--266.
+
+\bibitem{PaleyZygmund1932}
+R.~E.~A.~C.~Paley and A.~Zygmund,
+\emph{A note on analytic functions in the unit circle},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{28} (1932), 266--272.
+
+\end{thebibliography}
+}
+
+\end{document}
