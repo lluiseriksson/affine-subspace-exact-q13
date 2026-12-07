@@ -33,8 +33,9 @@ jobs:
         working-directory: Lean4
         run: |
           lake build
-          lake env lean AuditAxioms.lean
-          if grep -rn "sorry" FiniteFieldAffineStatsQ13/ FiniteFieldAffineStatsQ13.lean AuditAxioms.lean; then
-            echo "ERROR: sorry detected"
+          OUT=$(lake env lean AuditAxioms.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -qE "sorryAx|Classical\.choice"; then
+            echo "ERROR: sorryAx or Classical.choice detected in audited axioms"
             exit 1
           fi
