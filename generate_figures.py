@@ -32,29 +32,28 @@ fig.subplots_adjust(left=0.055, right=0.985, bottom=0.165, top=0.86, wspace=0.28
 # =========================================================================
 ax = axes[0]
 labels_a = [
-    r"$1/12$" + "\n(C42–43)",
-    r"$1/9$" + "\n(C45)",
-    r"$1/7$" + "\n(C46)",
-    r"$1/6$" + "\n(C47)",
+    r"$1/66$" + "\n(C43)",
+    r"$(\sqrt{2}-1)/4$" + "\n(C45–46)",
+    r"$3/16$" + "\n(C47)",
     r"$3\sqrt{3}-5$" + "\n(C48 Add.)",
     r"$(\sqrt{2}-1)/2$" + "\n(C48 Gen.)",
 ]
-vals_a = [1/12, 1/9, 1/7, 1/6, 3*math.sqrt(3) - 5, (math.sqrt(2) - 1)/2]
-colors_a = ["#94a3b8", "#64748b", "#475569", "#2563eb", "#dc2626", "#f59e0b"]
+vals_a = [1/66, (math.sqrt(2) - 1)/4, 3/16, 3*math.sqrt(3) - 5, (math.sqrt(2) - 1)/2]
+colors_a = ["#94a3b8", "#64748b", "#2563eb", "#dc2626", "#f59e0b"]
 x_a = np.arange(len(vals_a))
 
-bars_a = ax.bar(x_a, vals_a, width=0.60, color=colors_a, edgecolor="#1e293b", linewidth=0.7, zorder=3)
+bars_a = ax.bar(x_a, vals_a, width=0.56, color=colors_a, edgecolor="#1e293b", linewidth=0.7, zorder=3)
 ax.axhline(0.196, color="#991b1b", linestyle="--", linewidth=0.95, zorder=4,
            label=r"Operational $\eta_0 = 0.196$ ($q \geq 5$)")
-ax.axhline(1/6, color="#1d4ed8", linestyle=":", linewidth=0.9, zorder=2,
-           label=r"Prior Factor-1 limit $1/6$")
+ax.axhline(3/16, color="#1d4ed8", linestyle=":", linewidth=0.95, zorder=2,
+           label=r"Prior Factor-1 limit $3/16$")
 
 for bar, v in zip(bars_a, vals_a):
     ax.text(bar.get_x() + bar.get_width()/2, v + 0.0045, f"{v:.4f}",
-            ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#111827")
+            ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#111827")
 
 ax.set_xticks(x_a)
-ax.set_xticklabels(labels_a, fontsize=7.0)
+ax.set_xticklabels(labels_a, fontsize=7.4)
 ax.set_ylim(0, 0.248)
 ax.set_ylabel(r"Closure threshold $\eta_0$")
 ax.set_title(r"(a) Anchor Hamming Closure Rigidity", pad=8, fontweight="bold")
@@ -100,9 +99,9 @@ legend_b = [
 ax.set_xticks(x_b)
 ax.set_xticklabels([str(q) for q in qs_b], fontsize=7.8)
 ax.set_xlabel(r"Prime power $q$")
-ax.set_ylabel(r"Boost factor $d_{\min}^{\mathrm{new}}(q) / d_{\min}^{\mathrm{C47}}(q)$")
+ax.set_ylabel(r"Boost factor $d_{\min}^{\mathrm{new}}(q) / d_{\min}^{\mathrm{base}}(q)$")
 ax.set_ylim(0, 6.75)
-ax.set_title(r"(b) Non-Line Cliff Boost ($1.20\times$–$5.50\times$)", pad=8, fontweight="bold")
+ax.set_title("(b) Non-Line Cliff Boost (1.20×–5.50×)", pad=8, fontweight="bold")
 ax.grid(axis="y", linestyle="--", alpha=0.35, zorder=0)
 ax.legend(handles=legend_b, loc="upper center", frameon=True, framealpha=0.92, edgecolor="#cbd5e1", fontsize=7.2)
 ax.spines["top"].set_visible(False)
@@ -137,17 +136,17 @@ bar_cols_set = ["#059669" if qs_c[i] != 13 else "#047857" for i in set_idx]
 b_set = ax.bar(set_idx, [1.0]*6, width=0.62, color=bar_cols_set, edgecolor="#1e293b", linewidth=0.65,
                zorder=3, label=r"Exact $\lambda^*_q = c_q(d,0)$ ($\forall d \geq 2$)")
 
-# Annotate open-7 fractions cleanly with zero overlap
+# Annotate open-7 fractions cleanly with zero overlap or bar-edge grazing
 ann_open = [
-    (0 + w/2,        1/12 + 0.022, r"$1/12$"),
-    (1 + w/2,        1/19 + 0.022, r"$1/19$"),
-    (2 - w/2 - 0.10, 1/9  + 0.022, r"$1/9$"),
-    (2 + w/2 + 0.04, 1/7  + 0.055, r"$1/7$"),
-    (3 - w/2 - 0.10, 1/5  + 0.022, r"$1/5$"),
-    (3 + w/2 + 0.04, 1/4  + 0.055, r"$1/4$"),
-    (4,              1/3  + 0.025, r"$1/3$"),
-    (5,              1/2  + 0.025, r"$1/2$"),
-    (6,              1/2  + 0.025, r"$1/2$"),
+    (0 + w/2,        1/12 + 0.024, r"$1/12$"),
+    (1 + w/2,        1/19 + 0.024, r"$1/19$"),
+    (2 - w/2 - 0.14, 1/9  + 0.032, r"$1/9$"),
+    (2 + w/2 + 0.06, 1/7  + 0.088, r"$1/7$"),
+    (3 - w/2 - 0.14, 1/5  + 0.032, r"$1/5$"),
+    (3 + w/2 + 0.06, 1/4  + 0.088, r"$1/4$"),
+    (4,              1/3  + 0.026, r"$1/3$"),
+    (5,              1/2  + 0.026, r"$1/2$"),
+    (6,              1/2  + 0.026, r"$1/2$"),
 ]
 for xp, yp, txt in ann_open:
     ax.text(xp, yp, txt, ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#111827")

@@ -109,7 +109,7 @@ Let $q \ge 3$ be any prime power, let $g \in \F_q^\times$ be a primitive root ge
 
 \begin{theorem}[Planar--Nonplanar JBS \& Max-$2$-Plane Non-Line Hyperplane Cliff]
 \label{thm:jbs_cliff}
-Let $q \ge 3$ be any prime power, let $d \ge 2$, and let $S \subseteq \F_q^{d+1}$ be any non-line subset of size $k \ge 2$ with maximum line intersection $m := \max_{L} |L \cap S| \in [2, \min(k, q)]$ (and $m \le k - 1$ when $k \le q$). Then:
+Let $q \ge 3$ be any prime power, let $d \ge 2$, and let $S \subseteq \F_q^{d+1}$ be any subset not contained in any affine line (hence $k := |S| \ge 3$ and $\dim\mathrm{aff}(S) \ge 2$) with maximum line intersection $m := \max_{L} |L \cap S| \in [2, \min(k - 1, q)]$ (for $k \le q$) or $[2, q]$ (for $k > q$). Then:
 \begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
   \item \emph{(Case A: Non-planar, $\dim\mathrm{aff}(S) \ge 3$)} Choosing a $2$-plane $\Pi_0 \supset L$ maximizing $M_L := |\Pi_0 \cap S| \in [m + 1, k - 1]$ over all $2$-planes containing a maximum-incidence line $L$ ($|L \cap S| = m$), and setting $b_{\mathrm{out}} := \lceil (k - M_L)/(m - 1) \rceil \ge 1$, $a_{\mathrm{on}} := 1 + \lceil (M_L - m)/(m - 1) \rceil$, $a_{\mathrm{mid}} := \max(m, \lceil (M_L - 1)/(m - 1) \rceil)$, and $b_y := \max(M_L - m, b_{\mathrm{out}})$, we have uniformly for all $d \ge 2$:
   \begin{align*}
@@ -126,7 +126,7 @@ Let $q \ge 3$ be any prime power, let $d \ge 2$, and let $S \subseteq \F_q^{d+1}
     \lambda^*_q(\F_q^{d+1}, d, 1, S) = \frac{N_1(S)}{q(q + 1)} \cdot \frac{q^{d - 1}(q^2 - 1)}{q^{d + 1} - 1} < \frac{N_1(S)}{q(q + 1)},
   \]
   and $N_1(S) \le \min\bigl(N_1^{(\mathrm{B1})},\, N_1^{(\mathrm{B2})},\, N_1^{(\mathrm{B3})}\bigr)$, combining the per-point tangent cap~\textnormal{(B1)}, the Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978} bound $N_0 \ge \max(0, 2 q - 1 - k)$ together with $N_{\ge 2} \ge \lceil k(k - 1)/(m(m - 1)) \rceil$~\textnormal{(B2)}, and the $L \cap S$ Bonferroni/Paley--Zygmund secant incidence bound~\textnormal{(B3)}.
-  \item \emph{($1.20\times$--$5.50\times$ non-line cliff boost)} Across all $13$ previously open prime powers, the resulting all-$d \ge 2$ non-line drop $d_{\min}(q) := \min_{2 \le k \le 2 q} \mathrm{drop}^{\mathrm{C48}}_q(k)$ strictly exceeds the prior bound~\cite{ErikssonFactor1_2026} by $1.20\times$--$5.50\times$, lifting all four Baer squares $q \in \{9, 16, 25, 49\}$ by $3.50\times$--$5.49\times$ (Table~\ref{tab:dmin_boost}).
+  \item \emph{($1.20\times$--$5.50\times$ non-line cliff boost)} Across all $13$ previously open prime powers, the resulting all-$d \ge 2$ non-line drop $d_{\min}(q) := \min_{2 \le k \le 2 q} \mathrm{drop}^{\mathrm{C48}}_q(k)$ (combining the baseline bound for $2 \le k \le q - 1$ with Parts~\textnormal{(i)}--\textnormal{(ii)} for $k \ge q$) strictly exceeds the baseline bound $d_{\min}^{\mathrm{base}}(q)$ by $1.20\times$--$5.50\times$, lifting all four Baer squares $q \in \{9, 16, 25, 49\}$ by $3.50\times$--$5.49\times$ (Table~\ref{tab:dmin_boost}).
 \end{enumerate}
 \end{theorem}
 
@@ -164,7 +164,7 @@ The following unconditional $\Theta(q^{-2})$ improvements over the Bose--Burton 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_exact_q13.pdf}
-  \caption{Summary of the Cycle~48 breakthroughs (\texttt{ARR-2026-60ET47YATR841AN6}). \textbf{(a)}~Progression of global affine-line closure rigidity thresholds $\eta_0$, reaching $3\sqrt{3} - 5 \approx 0.1962$ (additive closure, operational $\eta_0 = 0.196$ for all $q \ge 5$) and $(\sqrt{2} - 1)/2 \approx 0.2071$ (scalar-generator closure). \textbf{(b)}~Planar--nonplanar JBS and max-$2$-plane non-line drop boost $d_{\min}^{\mathrm{new}}(q)/d_{\min}^{\mathrm{C47}}(q)$ across all $13$ previously open prime powers, breaking the Baer-subplane wall on $q \in \{9, 16, 25, 49\}$ ($3.50\times$--$5.49\times$). \textbf{(c)}~Fraction $1/C(q)$ of the asymptotic gap $q^{-2}$ captured across the $7$ remaining open prime powers $\{3, 4, 5, 7, 8, 9, 11\}$ alongside exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all $q \ge 13$ (with $q = 13$ certified by concave quadratic moment duality).}
+  \caption{Summary of the Cycle~48 breakthroughs (\texttt{ARR-2026-60ET47YATR841AN6}). \textbf{(a)}~Progression of global affine-line closure rigidity thresholds $\eta_0$ from Fourier rigidity ($1/66$) through $\frac{\sqrt{2}-1}{4}$ and Factor-$1$ ($3/16 = 0.1875$) to $3\sqrt{3} - 5 \approx 0.1962$ (additive closure, operational $\eta_0 = 0.196$ for all $q \ge 5$) and $(\sqrt{2} - 1)/2 \approx 0.2071$ (scalar-generator closure). \textbf{(b)}~Planar--nonplanar JBS and max-$2$-plane non-line drop boost $d_{\min}^{\mathrm{new}}(q)/d_{\min}^{\mathrm{base}}(q)$ across all $13$ previously open prime powers, breaking the Baer-subplane wall on $q \in \{9, 16, 25, 49\}$ ($3.50\times$--$5.49\times$). \textbf{(c)}~Fraction $1/C(q)$ of the asymptotic gap $q^{-2}$ captured across the $7$ remaining open prime powers $\{3, 4, 5, 7, 8, 9, 11\}$ alongside exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all $q \ge 13$ (with $q = 13$ certified by concave quadratic moment duality).}
   \label{fig:main}
 \end{figure}
 
@@ -237,7 +237,7 @@ Because $0 \in C^*$ and $C^*$ is closed under $+$ and under the generator $g$ of
 \noindent\textbf{Part (iii) and Part (iv) ($L^1$ proximity and global finite-$n$ stability).} By~\cite[Theorem~2(ii)--(iii)]{ErikssonFactor1_2026}, $\Delta_1(A, C^*) := \frac{|A \triangle C^*|}{|C^*|} \le \frac{r_- + \eta_0}{1 - \eta_0}$. Let $r := \mathrm{codim}(C^*)$ and suppose $A \subseteq \F_q^n$ satisfies $\lambda^*_q(n, d, 1, A) \ge p_1(n, d) > c_q(\infty, 0)$. Following the exact finite-$n$ wrong-codimension elimination of~\cite[Section~3]{ErikssonFactor1_2026}:
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
   \item For $q = 4$ at $\eta_0 = \frac{193}{1000}$: $c_4(\infty, 0) > \frac{6885}{10000}$, $\sqrt{1 - 4\eta_0} = \sqrt{0.228} \ge \frac{477493}{10^6}$, so $r_+ \ge \frac{738746}{10^6}$ and $r_- \le \frac{261254}{10^6}$. Then $r \ge d + 1$ gives $\lambda^*_4(n, d, 1, A) \le \frac{1}{4 r_+} < 0.3385 < c_4(\infty, 0)$, $r \le d - 1$ gives $\le \frac{1}{12} + \frac{4}{3}\frac{r_-}{1 - \eta_0} < 0.5150 < c_4(\infty, 0)$, and at $r = d$ we have $\Delta_1(A, C^*) \le \frac{r_- + \eta_0}{1 - \eta_0} \le \frac{454254}{807000} < 0.5629 < \frac{3}{2}(2 \cdot 0.6885 - 1) = 0.5655$, triggering exact finite-$n$ stability!
-  \item For $q = 5$ at $\eta_0 = \frac{196}{1000}$: $c_5(\infty, 0) > \frac{7603}{10000}$, $\sqrt{1 - 4\eta_0} = \sqrt{0.216} \ge \frac{464758}{10^6}$, so $r_+ \ge \frac{732379}{10^6}$ and $r_- \le \frac{267621}{10^6}$. Both wrong-codimension bounds ($0.2731$ and $0.4939$) lie well below $c_5(\infty, 0)$, and $\Delta_1 \le \frac{463621}{804000} < 0.5767 < \frac{3}{2}(2 \cdot 0.7603 - 1) = 0.7809$.
+  \item For $q = 5$ at $\eta_0 = \frac{196}{1000}$: $c_5(\infty, 0) > \frac{7603}{10000}$, $\sqrt{1 - 4\eta_0} = \sqrt{0.216} \ge \frac{464758}{10^6}$, so $r_+ \ge \frac{732379}{10^6}$ and $r_- \le \frac{267621}{10^6}$. Both wrong-codimension bounds ($0.2731$ and $0.4661$) lie well below $c_5(\infty, 0)$, and $\Delta_1 \le \frac{463621}{804000} < 0.5767 < \frac{3}{2}(2 \cdot 0.7603 - 1) = 0.7809$.
   \item For all $q \ge 5$ at $\eta_0 = \frac{196}{1000}$: using $c_q(\infty, 0) > \frac{q - 2}{q - 1}$, the algebraic inequalities $\frac{1}{q r_+} < \frac{q - 2}{q - 1}$, $\frac{1}{q(q - 1)} + \frac{q}{q - 1}\frac{r_-}{1 - \eta_0} < \frac{q - 2}{q - 1}$, and $\Delta_1 < \frac{3(q - 3)}{2(q - 1)}$ hold universally for every integer $q \ge 5$ (\texttt{thm1\_\allowbreak q4\_193\_\allowbreak and\_\allowbreak q5\_196\_\allowbreak stability\_\allowbreak and\_\allowbreak wrong\_codim}, \texttt{thm1\_\allowbreak all\_\allowbreak q\_ge\_5\_\allowbreak wrong\_\allowbreak codim\_196}). \qedhere
 \end{itemize}
 \end{proof}
@@ -326,19 +326,19 @@ Taking $\max(\text{Case A}, \text{Case B})$ over $m$ and combining with the prio
 
 \begin{table}[t]
 \centering
-\caption{Exact all-$d \ge 2$ non-line drop boost $d_{\min}^{\mathrm{new}}(q) / d_{\min}^{\mathrm{C47}}(q)$ across all $13$ previously open prime powers (Baer squares marked with $\star$; newly exact fields marked with $\dagger$).}
+\caption{Exact all-$d \ge 2$ non-line drop boost $d_{\min}^{\mathrm{new}}(q) / d_{\min}^{\mathrm{base}}(q)$ across all $13$ previously open prime powers (comparing against the baseline all-$d \ge 2$ drop without the planar--nonplanar JBS/max-$2$-plane split; Baer squares marked with $\star$; newly exact fields marked with $\dagger$).}
 \label{tab:dmin_boost}
 \small
 \begin{tabular}{@{}rccccrcccc@{}}
 \toprule
-$q$ & Prior $d_{\min}^{\mathrm{C47}}$ & New $d_{\min}^{\mathrm{new}}$ & Boost & Status & $q$ & Prior $d_{\min}^{\mathrm{C47}}$ & New $d_{\min}^{\mathrm{new}}$ & Boost & Status \\
+$q$ & Base $d_{\min}^{\mathrm{base}}$ & New $d_{\min}^{\mathrm{new}}$ & Boost & Status & $q$ & Base $d_{\min}^{\mathrm{base}}$ & New $d_{\min}^{\mathrm{new}}$ & Boost & Status \\
 \midrule
 $3$ & $2/117$ & $11/117$ & $5.50\times$ & Open & $13^\dagger$ & $45/1678$ & $9/182$ & $1.84\times$ & \textbf{EXACT} \\
 $4$ & $1/20$ & $1/10$ & $2.00\times$ & Open & $16^{\star\dagger}$ & $3/272$ & $11/272$ & $3.67\times$ & \textbf{EXACT} \\
-$5$ & $39/775$ & $1/10$ & $1.99\times$ & Open & $19^\dagger$ & $324/15111$ & $3/95$ & $1.47\times$ & \textbf{EXACT} \\
-$7$ & $15/287$ & $1/14$ & $1.37\times$ & Open & $23^\dagger$ & $18/1812$ & $5/184$ & $2.74\times$ & \textbf{EXACT} \\
+$5$ & $39/775$ & $1/10$ & $1.99\times$ & Open & $19^\dagger$ & $36/1679$ & $3/95$ & $1.47\times$ & \textbf{EXACT} \\
+$7$ & $15/287$ & $1/14$ & $1.37\times$ & Open & $23^\dagger$ & $3/302$ & $5/184$ & $2.74\times$ & \textbf{EXACT} \\
 $8$ & $7/200$ & $5/72$ & $1.98\times$ & Open & $25^{\star\dagger}$ & $2/325$ & $3/130$ & $3.75\times$ & \textbf{EXACT} \\
-$9^\star$ & $1/45$ & $7/90$ & $3.50\times$ & Open & $49^{\star\dagger}$ & $6/2450$ & $85/6321$ & $5.49\times$ & \textbf{EXACT} \\
+$9^\star$ & $1/45$ & $7/90$ & $3.50\times$ & Open & $49^{\star\dagger}$ & $3/1225$ & $85/6321$ & $5.49\times$ & \textbf{EXACT} \\
 $11$ & $279/6308$ & $7/132$ & $1.20\times$ & Open & \multicolumn{5}{c}{\textit{All $4$ Baer squares boosted $3.50\times$--$5.49\times$!}} \\
 \bottomrule
 \end{tabular}
@@ -356,7 +356,7 @@ Fix a prime power $q \ge 4$, $d \ge 2$, and a subset $A \subseteq \F_q^n$ of den
   \label{eq:pline_ub}
     p_{\mathrm{line}} \le P_{q, d, \eta_0}(\lambda) := \frac{(1 - \eta_0)\, m_d\, \lambda^2}{q(q - 1) + (1 - q^{-d})\lambda};
   \end{equation}
-  \item Every line section $W \cap A$ achieves single-hit density $\frac{q - 1}{q} + \mathrm{exc}_{q, d}$, where $\mathrm{exc}_{q, d} := \frac{q - 1}{q(q^{d+1} - 1)}$ (decreasing in $d$), while every non-line section of size $k$ drops by at least $\mathrm{drop}^{\mathrm{C48}}_q(k)$ (for $0 \le k \le 2 q$) and at least $\mathrm{drop}_{\mathrm{JP}}(q, k) := \frac{q - 1}{q} - \frac{(q - 1) k}{(q - 1) k + (k - q)^2}$ (for all $k > q$). Thus
+  \item Every line section $W \cap A$ achieves single-hit density $\frac{q - 1}{q} + \mathrm{exc}_{q, d}$, where $\mathrm{exc}_{q, d} := \frac{q - 1}{q(q^{d+1} - 1)}$ (decreasing in $d$), while every non-line section of size $k$ drops by at least $\mathrm{drop}_q(k)$, defined piecewise as $\mathrm{drop}^{\mathrm{C48}}_q(k)$ for $0 \le k \le 2 q$ and $\mathrm{drop}_{\mathrm{JP}}(q, k) := \frac{q - 1}{q} - \frac{(q - 1) k}{(q - 1) k + (k - q)^2}$ for all $k > 2 q$. Thus
   \begin{equation}
   \label{eq:deficit_def}
     \Delta(A) := \left(1 - \frac{1}{q}\right) - \lambda^*_q(n, d, 1, A)
@@ -368,7 +368,7 @@ Fix a prime power $q \ge 4$, $d \ge 2$, and a subset $A \subseteq \F_q^n$ of den
 \label{lem:concave_dual}
 Fix $q \ge 4$, $d \ge 2$, $\eta_0 \in (0, \frac{1}{4})$, a cutoff integer $K_0 \ge 2 q$, a target deficit $\tau > 0$, and an interval $[\lambda_{\min}, \lambda_{\max}] \subset (0, \infty)$. Suppose rational constants $(c_0, c_1, c_2^-, \gamma)$ with $c_2^- > 0$ and $\gamma \ge 0$ satisfy:
 \begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=1pt]
-  \item \emph{(Finite table $k = 0, \ldots, K_0$)} $c_0 + c_1 k - c_2^- k(k - 1) \le \mathrm{drop}^{\mathrm{C48}}_q(k)$ for every integer $0 \le k \le K_0$;
+  \item \emph{(Finite table $k = 0, \ldots, K_0$)} $c_0 + c_1 k - c_2^- k(k - 1) \le \mathrm{drop}_q(k)$ for every integer $0 \le k \le K_0$;
   \item \emph{(All $k > K_0$ to $+\infty$ via parabola peak)} $c_0 + \frac{(c_1 + c_2^-)^2}{4 c_2^-} \le \mathrm{drop}_{\mathrm{JP}}(q, K_0 + 1)$;
   \item \emph{(Line-event inequality)} $c_0 + c_1 q - c_2^- q(q - 1) - \gamma \le -\mathrm{exc}_{q, d}$;
   \item \emph{(Concave endpoints)} $L(\lambda_{\min}) > \tau$ and $L(\lambda_{\max}) > \tau$, where
@@ -417,11 +417,11 @@ Recall from~\cite[Section~4]{ErikssonFactor1_2026} that setting $A_q := \min_{1 
 \toprule
 $q$ & $d_{\min}(q)$ & $A_q$ & $U_{\mathrm{cut}}$ & $B_{\mathrm{cut}}(q)$ & $t$ & $d = 2$ ratio & $d \ge 3$ ratio \\
 \midrule
-$16$ & $11/272$ & $11/1632$ & $42$ & $4265/7024$ & $77/100$ & $1.233\times$ & $1.233\times$ \\
-$19$ & $3/95$ & $1/190$ & $55$ & $53118/82783$ & $81/100$ & $1.456\times$ & $1.456\times$ \\
-$23$ & $5/184$ & $5/1288$ & $77$ & $11658/16997$ & $95/100$ & $1.864\times$ & $1.864\times$ \\
-$25$ & $3/130$ & $3/910$ & $91$ & $39192/55325$ & $97/100$ & $1.928\times$ & $1.928\times$ \\
-$49$ & $85/6321$ & $246/179585$ & $231$ & $121328/155869$ & $147/100$ & $4.758\times$ & $4.758\times$ \\
+$16$ & $11/272$ & $11/1632$ & $42$ & $4265/7024$ & $77/100$ & $1.261\times$ & $1.233\times$ \\
+$19$ & $3/95$ & $1/190$ & $55$ & $53118/82783$ & $81/100$ & $1.488\times$ & $1.456\times$ \\
+$23$ & $5/184$ & $5/1288$ & $77$ & $11658/16997$ & $95/100$ & $1.911\times$ & $1.864\times$ \\
+$25$ & $3/130$ & $3/910$ & $91$ & $39192/55325$ & $97/100$ & $1.974\times$ & $1.928\times$ \\
+$49$ & $85/6321$ & $246/179585$ & $231$ & $121328/155869$ & $147/100$ & $4.837\times$ & $4.758\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -449,7 +449,7 @@ Case & $c_0$ & $c_1$ & $c_2^-$ & $\gamma$ & $K_0$ & $[\lambda_{\min}, \lambda_{\
 \midrule
 $q = 13$, $d = 2$ & $-\frac{17651}{10^6}$ & $\frac{759}{2\cdot 10^5}$ & $\frac{79}{2\cdot 10^7}$ & $\frac{31489}{10^6}$ & $520$ & $[\frac{2016}{169}, \frac{1367}{100}]$ & $1.026\times$ / $1.026\times$ \\
 $q = 13$, $d \ge 3$ & $-\frac{2139}{125000}$ & $\frac{941}{250000}$ & $\frac{389}{10^8}$ & $\frac{15623}{500000}$ & $520$ & $[\frac{155}{13}, \frac{1367}{100}]$ & $1.005\times$ / $1.005\times$ \\
-$q = 5$, $d = 2$ ($\frac{1}{9 q^2}$) & $-\frac{3553}{10^5}$ & $\frac{3849}{2\cdot 10^5}$ & $\frac{3001}{2.5\cdot 10^7}$ & $\frac{32373}{500000}$ & $220$ & $[\frac{179}{45}, \frac{556}{100}]$ & $1.020\times$ / $1.019\times$ \\
+$q = 5$, $d = 2$ ($\frac{1}{9 q^2}$) & $-\frac{3553}{10^5}$ & $\frac{3849}{2\cdot 10^5}$ & $\frac{3001}{25\cdot 10^6}$ & $\frac{32373}{500000}$ & $220$ & $[\frac{179}{45}, \frac{556}{100}]$ & $1.088\times$ / $1.077\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
